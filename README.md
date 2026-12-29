@@ -8,6 +8,7 @@ StudyPilot AI is a multilingual, document-grounded study companion for Universit
 
 - **Topic 1.** The project plan, original group submissions and final report are archived under [Lab 1](docs/lab1/). The [current prototype scope](docs/week1_project_scope.md) and [pilot evaluation](evaluation/results.json) describe the subsequent local implementation and checks.
 - **Topic 2.** The requirements, acceptance criteria and conceptual architecture specify the intended V1. The evaluation plan includes EC09 for first-time usability and separates the three-language evidence baseline from the proposed evaluation of multilingual model generation. Optional model drafting currently produces English explanations only. The thresholds are targets for later evaluation. The two [IES domain PDFs](data/README.md#topic-2-domain-pdfs) prepare the extraction and evaluation work, with reuse status recorded from each publisher notice.
+- **Topic 3.** The Pathway A lab uses two synthetic classroom documents to verify page and section attribution, compare chunking methods and produce repeatable prepared exports. The notebook records the completed Local Jupyter run.
 
 ## Problem statement
 
@@ -81,14 +82,24 @@ The combined academic report is available in [Word](docs/lab1/StudyPilot_AI_Lab1
 | B | Measurable outcomes, including first-time usability, and evaluation protocols | [Evaluation criteria](docs/week2_evaluation_criteria.md) |
 | C | Conceptual architecture, decisions and requirements traceability | [Architecture PNG](docs/week2_architecture_v1.png) · [Editable Draw.io](docs/week2_architecture_v1.drawio) · [Architecture decisions](docs/week2_architecture_decisions.md) |
 
+## Lab 3 deliverables
+
+| Part | Work | Files |
+| --- | --- | --- |
+| A | Source selection, access and inspection | [Data inventory](docs/week3_data_inventory.md) · [Inspection evidence](data/week3_source_inspection.json) |
+| B | Preparation, comparison and verified lineage | [Executed notebook](notebooks/week3_pipeline.ipynb) · [Prepared JSONL](data/processed/prepared_text.jsonl) · [Common lineage manifest](data/week3_manifest.json) |
+| C | Executable V1 pipeline, diagram and repeatability | [Pipeline diagram](docs/week3_pipeline_diagram.png) · [Pipeline decisions](docs/week3_pipeline_decisions.md) · [V1 JSONL](data/pipeline_v1/documents/prepared_text.jsonl) · [Run manifest](data/pipeline_v1/documents/pipeline_manifest.json) |
+
+The two private submission packages follow the Moodle entries for Parts A and B. Part B includes the Part C pipeline evidence. The raw classroom archive is held separately in authorised storage. The notebook documents the synthetic source configuration and provides an export of the verified data artefacts.
+
 ## Repository structure
 
 ```text
 docs/lab1/   Original submissions and final academic report
-docs/        Prototype scope and Topic 2 deliverables
-data/        Source register, sample notes and public domain PDFs
+docs/        Prototype scope and Topic 2–3 deliverables
+data/        Source register, sample notes, domain PDFs and Topic 3 prepared artefacts
 src/         Local application
-notebooks/   Reserved for later coursework
+notebooks/   Executed Topic 3 pipeline notebook
 prompts/     Versioned local model prompt
 evaluation/  Pilot results, reproduction script and evidence
 tests/       Automated checks

@@ -1,0 +1,92 @@
+{
+  "comparison": {
+    "fixed": {
+      "by_source": {
+        "S01": 4,
+        "S02": 2
+      },
+      "chunk_ends_inside_a_block": 3,
+      "chunk_ends_inside_a_word": 2,
+      "chunks": 6
+    },
+    "paragraph-aware": {
+      "by_source": {
+        "S01": 5,
+        "S02": 2
+      },
+      "chunk_ends_inside_a_block": 0,
+      "chunk_ends_inside_a_word": 0,
+      "chunks": 7
+    }
+  },
+  "configuration": {
+    "long_block_policy": "fixed character windows within that block",
+    "max_characters": 128,
+    "method": "paragraph-aware",
+    "normalization": "NFC",
+    "overlap_characters": 24,
+    "pdf_locator": "one-based page",
+    "txt_locator": "one-based blank-line section"
+  },
+  "environment": {
+    "platform": "Windows",
+    "pypdf": "6.21.4",
+    "python": "3.12.14",
+    "runtime": "Local Jupyter"
+  },
+  "generated_at_utc": "2026-12-29T16:04:24.014279+00:00",
+  "pipeline_version": "week3-documents-v1",
+  "provenance_limit": "Two synthetic English practice documents. No student materials or learning outcome data.",
+  "records": [
+    {
+      "access_rights": "Course-supplied synthetic classroom material. The raw sources remain in authorised local storage.",
+      "chunk_ids": [
+        "doc-6606dda1f8f8e794-0001",
+        "doc-6606dda1f8f8e794-0002",
+        "doc-6606dda1f8f8e794-0003",
+        "doc-6606dda1f8f8e794-0004",
+        "doc-6606dda1f8f8e794-0005"
+      ],
+      "document_id": "doc-6606dda1f8f8e794",
+      "prepared_output": "data/processed/prepared_text.jsonl",
+      "prepared_sha256": "73c64f4979eb535b030dffa74a837e0702954ae154261af9424de954d8d27f62",
+      "prepared_size_bytes": 3145,
+      "processing_note": "NFC and whitespace normalization, location-aware paragraph chunking",
+      "source_filename": "topic3_dummy_datasets/01_documents/student_handbook_demo.pdf",
+      "source_id": "S01",
+      "source_origin": "SAIA3113 Topic 3 Dummy Dataset Pack, 01_documents",
+      "source_sha256": "3dc6270e4a2d072afe07502c27c0bb71a2305bf2e020f01cc86fe96d7950ec5e",
+      "source_size_bytes": 1705,
+      "source_version": "2026 Demo Edition"
+    },
+    {
+      "access_rights": "Course-supplied synthetic classroom material. The raw sources remain in authorised local storage.",
+      "chunk_ids": [
+        "doc-11dfcca7f7a35a8c-0001",
+        "doc-11dfcca7f7a35a8c-0002"
+      ],
+      "document_id": "doc-11dfcca7f7a35a8c",
+      "prepared_output": "data/processed/prepared_text.jsonl",
+      "prepared_sha256": "73c64f4979eb535b030dffa74a837e0702954ae154261af9424de954d8d27f62",
+      "prepared_size_bytes": 3145,
+      "processing_note": "NFC and whitespace normalization, location-aware paragraph chunking",
+      "source_filename": "topic3_dummy_datasets/01_documents/faq_demo.txt",
+      "source_id": "S02",
+      "source_origin": "SAIA3113 Topic 3 Dummy Dataset Pack, 01_documents",
+      "source_sha256": "05461ed704d8c8cf8b7a609e2b4b4e7cb800a7fe16a68fe5805546a7b3e2f43f",
+      "source_size_bytes": 171,
+      "source_version": "Undated course pack copy"
+    }
+  ],
+  "source_root": "data/raw",
+  "stage": "Part B",
+  "status": "SUCCESS",
+  "validation": {
+    "chunks": 7,
+    "duplicate_text_rows": 0,
+    "locations": 3,
+    "max_chunk_characters": 101,
+    "sources": 2,
+    "status": "PASS"
+  }
+}

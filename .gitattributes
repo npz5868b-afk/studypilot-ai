@@ -1,3 +1,11 @@
 /docs/lab1/part-a/** -text
 /docs/lab1/part-b/** -text
 /docs/lab1/part-c/** -text
+# Keep Topic 3 checksummed artefacts stable across platforms.
+/docs/week3_*.md text eol=lf
+/data/week3_source_inspection.json text eol=lf
+/data/week3_manifest.json text eol=lf
+/data/processed/prepared_text.jsonl text eol=lf
+/data/pipeline_v1/documents/*.json text eol=lf
+/data/pipeline_v1/documents/*.jsonl text eol=lf
+/notebooks/week3_pipeline.ipynb text eol=lf

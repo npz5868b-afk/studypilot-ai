@@ -41,3 +41,7 @@ Submission_Checklist.md
 /docs/lab1_report.docx
 /docs/lab1_report.pdf
 StudyPilot_AI_Lab1_Part*.zip
+
+# Topic 3 local source and execution workspaces
+/data/raw/
+/week3_project/

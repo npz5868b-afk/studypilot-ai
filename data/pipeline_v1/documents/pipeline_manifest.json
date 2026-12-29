@@ -1,0 +1,124 @@
+{
+  "configuration": {
+    "long_block_policy": "fixed character windows within that block",
+    "max_characters": 128,
+    "method": "paragraph-aware",
+    "normalization": "NFC",
+    "overlap_characters": 24,
+    "pdf_locator": "one-based page",
+    "txt_locator": "one-based blank-line section"
+  },
+  "environment": {
+    "platform": "Windows",
+    "pypdf": "6.21.4",
+    "python": "3.12.14",
+    "runtime": "Local Jupyter"
+  },
+  "generated_at_utc": "2026-12-29T16:04:24.136932+00:00",
+  "input_count": 2,
+  "inspection": [
+    {
+      "access": "Course-supplied synthetic classroom material. The raw sources remain in authorised local storage.",
+      "document_id": "doc-6606dda1f8f8e794",
+      "empty_extracted_pages": [],
+      "encoding": null,
+      "encrypted": false,
+      "extracted_characters": 426,
+      "filename": "student_handbook_demo.pdf",
+      "format": "pdf",
+      "normalized_characters": 425,
+      "normalized_line_count": 10,
+      "origin": "SAIA3113 Topic 3 Dummy Dataset Pack, 01_documents",
+      "page_count": 1,
+      "pdf_title": "untitled",
+      "replacement_characters": 0,
+      "size_bytes": 1705,
+      "source": "topic3_dummy_datasets/01_documents/student_handbook_demo.pdf",
+      "source_id": "S01",
+      "source_sha256": "3dc6270e4a2d072afe07502c27c0bb71a2305bf2e020f01cc86fe96d7950ec5e",
+      "source_version": "2026 Demo Edition",
+      "text_locations": 1,
+      "text_preview": "SAMPLE STUDENT HANDBOOK - SYNTHETIC DATA\n2026 Demo Edition | Owner: Teaching Team\nSection 1: Registration\nStudents should che"
+    },
+    {
+      "access": "Course-supplied synthetic classroom material. The raw sources remain in authorised local storage.",
+      "crlf_count": 0,
+      "document_id": "doc-11dfcca7f7a35a8c",
+      "empty_extracted_pages": [],
+      "encoding": "UTF-8",
+      "encrypted": null,
+      "extracted_characters": 171,
+      "filename": "faq_demo.txt",
+      "format": "txt",
+      "lf_count": 6,
+      "normalized_characters": 170,
+      "normalized_line_count": 6,
+      "origin": "SAIA3113 Topic 3 Dummy Dataset Pack, 01_documents",
+      "page_count": null,
+      "replacement_characters": 0,
+      "size_bytes": 171,
+      "source": "topic3_dummy_datasets/01_documents/faq_demo.txt",
+      "source_id": "S02",
+      "source_sha256": "05461ed704d8c8cf8b7a609e2b4b4e7cb800a7fe16a68fe5805546a7b3e2f43f",
+      "source_version": "Undated course pack copy",
+      "text_locations": 2,
+      "text_preview": "DEMO FAQ - synthetic content\nQ: Where do I find course information?\nA: Refer to the course catalogue.",
+      "utf8_bom": false
+    }
+  ],
+  "output_count": 1,
+  "pipeline_version": "week3-documents-v1",
+  "provenance_limit": "Two synthetic English practice documents. No student materials or learning outcome data.",
+  "records": [
+    {
+      "access_rights": "Course-supplied synthetic classroom material. The raw sources remain in authorised local storage.",
+      "chunk_ids": [
+        "doc-6606dda1f8f8e794-0001",
+        "doc-6606dda1f8f8e794-0002",
+        "doc-6606dda1f8f8e794-0003",
+        "doc-6606dda1f8f8e794-0004",
+        "doc-6606dda1f8f8e794-0005"
+      ],
+      "document_id": "doc-6606dda1f8f8e794",
+      "prepared_output": "data/pipeline_v1/documents/prepared_text.jsonl",
+      "prepared_sha256": "73c64f4979eb535b030dffa74a837e0702954ae154261af9424de954d8d27f62",
+      "prepared_size_bytes": 3145,
+      "processing_note": "NFC and whitespace normalization, location-aware paragraph chunking",
+      "source_filename": "topic3_dummy_datasets/01_documents/student_handbook_demo.pdf",
+      "source_id": "S01",
+      "source_origin": "SAIA3113 Topic 3 Dummy Dataset Pack, 01_documents",
+      "source_sha256": "3dc6270e4a2d072afe07502c27c0bb71a2305bf2e020f01cc86fe96d7950ec5e",
+      "source_size_bytes": 1705,
+      "source_version": "2026 Demo Edition"
+    },
+    {
+      "access_rights": "Course-supplied synthetic classroom material. The raw sources remain in authorised local storage.",
+      "chunk_ids": [
+        "doc-11dfcca7f7a35a8c-0001",
+        "doc-11dfcca7f7a35a8c-0002"
+      ],
+      "document_id": "doc-11dfcca7f7a35a8c",
+      "prepared_output": "data/pipeline_v1/documents/prepared_text.jsonl",
+      "prepared_sha256": "73c64f4979eb535b030dffa74a837e0702954ae154261af9424de954d8d27f62",
+      "prepared_size_bytes": 3145,
+      "processing_note": "NFC and whitespace normalization, location-aware paragraph chunking",
+      "source_filename": "topic3_dummy_datasets/01_documents/faq_demo.txt",
+      "source_id": "S02",
+      "source_origin": "SAIA3113 Topic 3 Dummy Dataset Pack, 01_documents",
+      "source_sha256": "05461ed704d8c8cf8b7a609e2b4b4e7cb800a7fe16a68fe5805546a7b3e2f43f",
+      "source_size_bytes": 171,
+      "source_version": "Undated course pack copy"
+    }
+  ],
+  "source_root": "data/raw",
+  "stage": "Part C",
+  "status": "SUCCESS",
+  "validation": {
+    "chunks": 7,
+    "duplicate_text_rows": 0,
+    "locations": 3,
+    "max_chunk_characters": 101,
+    "sources": 2,
+    "status": "PASS"
+  }
+}
