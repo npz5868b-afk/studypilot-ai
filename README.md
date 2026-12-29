@@ -8,7 +8,7 @@ StudyPilot AI is a multilingual, document-grounded study companion for Universit
 
 - **Topic 1.** The project plan, original group submissions and final report are archived under [Lab 1](docs/lab1/). The [current prototype scope](docs/week1_project_scope.md) and [pilot evaluation](evaluation/results.json) describe the subsequent local implementation and checks.
 - **Topic 2.** The requirements, acceptance criteria and conceptual architecture specify the intended V1. The evaluation plan includes EC09 for first-time usability and separates the three-language evidence baseline from the proposed evaluation of multilingual model generation. Optional model drafting currently produces English explanations only. The thresholds are targets for later evaluation. The two [IES domain PDFs](data/README.md#topic-2-domain-pdfs) prepare the extraction and evaluation work, with reuse status recorded from each publisher notice.
-- **Topic 3.** The Pathway A lab uses two synthetic classroom documents to verify page and section attribution, compare chunking methods and produce repeatable prepared exports. The notebook records the completed Local Jupyter run.
+- **Topic 3.** The Pathway A lab uses two synthetic classroom documents to verify page and section attribution, compare chunking methods and produce repeatable prepared exports. The final notebook records the Google Colab run. Its saved output checksum matches the prepared files and manifests retained from Local Jupyter.
 
 ## Problem statement
 
