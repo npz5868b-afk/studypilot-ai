@@ -112,6 +112,17 @@
         <mxCell id="evaluation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="A6" target="A10">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
+        <mxCell id="response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="A6" target="A1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="105" />
+              <mxPoint x="114" y="105" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="response-label" value="Cited study aid or next step" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="142" y="109" width="250" height="23" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

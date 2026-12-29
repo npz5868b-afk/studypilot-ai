@@ -7,7 +7,7 @@ StudyPilot AI is a multilingual, document-grounded study companion for Universit
 ## Current status
 
 - **Topic 1.** The project plan, original group submissions and final report are archived under [Lab 1](docs/lab1/). The [current prototype scope](docs/week1_project_scope.md) and [pilot evaluation](evaluation/results.json) describe the subsequent local implementation and checks.
-- **Topic 2.** The requirements, acceptance criteria and conceptual architecture specify the intended V1. The thresholds are targets for later evaluation. The two [domain PDFs](data/README.md#topic-2-domain-pdfs) prepare the extraction and evaluation work.
+- **Topic 2.** The requirements, acceptance criteria and conceptual architecture specify the intended V1. The evaluation plan includes EC09 for first-time usability and separates the three-language evidence baseline from the proposed evaluation of multilingual model generation. Optional model drafting currently produces English explanations only. The thresholds are targets for later evaluation. The two [IES domain PDFs](data/README.md#topic-2-domain-pdfs) prepare the extraction and evaluation work, with reuse status recorded from each publisher notice.
 
 ## Problem statement
 
@@ -78,7 +78,7 @@ The combined academic report is available in [Word](docs/lab1/StudyPilot_AI_Lab1
 | Part | Work | Files |
 | --- | --- | --- |
 | A | V1 scope, functional and quality requirements, and Responsible AI | [Requirements specification](docs/week2_requirements.md) |
-| B | Useful, measurable outcomes and evaluation protocols | [Evaluation criteria](docs/week2_evaluation_criteria.md) |
+| B | Measurable outcomes, including first-time usability, and evaluation protocols | [Evaluation criteria](docs/week2_evaluation_criteria.md) |
 | C | Conceptual architecture, decisions and requirements traceability | [Architecture PNG](docs/week2_architecture_v1.png) · [Editable Draw.io](docs/week2_architecture_v1.drawio) · [Architecture decisions](docs/week2_architecture_decisions.md) |
 
 ## Repository structure
