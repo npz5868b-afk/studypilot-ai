@@ -6,7 +6,8 @@ StudyPilot AI is a multilingual, document-grounded study companion for Universit
 
 ## Current status
 
-The Week 1 project plan and group submissions are archived under `docs/lab1/`. The repository also contains a local prototype and the recorded pilot evaluation. The Week 1 Part C scope describes planned work. The [current prototype scope](docs/week1_project_scope.md) and [evaluation results](evaluation/results.json) describe the later implementation and checks.
+- **Topic 1.** The project plan, original group submissions and final report are archived under [Lab 1](docs/lab1/). The [current prototype scope](docs/week1_project_scope.md) and [pilot evaluation](evaluation/results.json) describe the subsequent local implementation and checks.
+- **Topic 2.** The requirements, acceptance criteria and conceptual architecture specify the intended V1. The thresholds are targets for later evaluation. The two [domain PDFs](data/README.md#topic-2-domain-pdfs) prepare the extraction and evaluation work.
 
 ## Problem statement
 
@@ -72,12 +73,20 @@ Add `--model` to the evaluation command while Ollama is available to test the op
 
 The combined academic report is available in [Word](docs/lab1/StudyPilot_AI_Lab1_Report_Final.docx) and [PDF](docs/lab1/StudyPilot_AI_Lab1_Report_Final.pdf).
 
+## Lab 2 deliverables
+
+| Part | Work | Files |
+| --- | --- | --- |
+| A | V1 scope, functional and quality requirements, and Responsible AI | [Requirements specification](docs/week2_requirements.md) |
+| B | Useful, measurable outcomes and evaluation protocols | [Evaluation criteria](docs/week2_evaluation_criteria.md) |
+| C | Conceptual architecture, decisions and requirements traceability | [Architecture PNG](docs/week2_architecture_v1.png) · [Editable Draw.io](docs/week2_architecture_v1.drawio) · [Architecture decisions](docs/week2_architecture_decisions.md) |
+
 ## Repository structure
 
 ```text
 docs/lab1/   Original submissions and final academic report
-docs/        Current prototype scope
-data/        Source register and permitted sample material
+docs/        Prototype scope and Topic 2 deliverables
+data/        Source register, sample notes and public domain PDFs
 src/         Local application
 notebooks/   Reserved for later coursework
 prompts/     Versioned local model prompt

@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="sp-week2-v1" name="StudyPilot AI V1">
+    <mxGraphModel dx="1470" dy="650" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1452" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="StudyPilot AI V1 Conceptual Architecture" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=29;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="46" y="25" width="1120" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Session-local revision from a student-selected learning document" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=16;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="46" y="67" width="940" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="A1" value="&lt;span style=&quot;font-size:16px&quot;&gt;&lt;b&gt;A01 Learner&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;UTM undergraduate" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=15;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="46" y="193" width="136" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="A2" value="&lt;span style=&quot;font-size:16px&quot;&gt;&lt;b&gt;A02 Study interface&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;Select language and task&lt;br/&gt;Add, replace or clear a file" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=15;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="232" y="193" width="173" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="A3" value="&lt;span style=&quot;font-size:16px&quot;&gt;&lt;b&gt;A03 Scope check&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;Check the study task" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=15;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="456" y="193" width="170" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="A4" value="&lt;span style=&quot;font-size:16px&quot;&gt;&lt;b&gt;A04 Evidence retrieval&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;Find relevant passages&lt;br/&gt;Check evidence sufficiency" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=15;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="685" y="193" width="178" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="A5" value="&lt;span style=&quot;font-size:16px&quot;&gt;&lt;b&gt;A05 Study-aid capability&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;Explanation or summary&lt;br/&gt;Concept view or practice" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=15;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="922" y="193" width="186" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="A6" value="&lt;span style=&quot;font-size:16px&quot;&gt;&lt;b&gt;A06 Check and display&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;Validate source references&lt;br/&gt;Show a cited aid or redirect" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=15;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1176" y="193" width="230" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="A7" value="&lt;span style=&quot;font-size:16px&quot;&gt;&lt;b&gt;A07 Active material&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;Permitted PDF, TXT or Markdown&lt;br/&gt;One active file" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=15;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="232" y="449" width="173" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="A8" value="&lt;span style=&quot;font-size:16px&quot;&gt;&lt;b&gt;A08 Document processing&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;Validate and extract&lt;br/&gt;Preserve source locations" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=15;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="456" y="449" width="170" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="A9" value="&lt;span style=&quot;font-size:16px&quot;&gt;&lt;b&gt;A09 Source passages&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;Text and file/page or section&lt;br/&gt;Session-local context" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=15;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="685" y="449" width="178" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="A10" value="&lt;span style=&quot;font-size:16px&quot;&gt;&lt;b&gt;A10 Evaluation point&lt;/b&gt;&lt;/span&gt;&lt;br/&gt;Observe citations, outcomes&lt;br/&gt;and timing on permitted tests" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Arial;fontSize=15;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1176" y="449" width="230" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="withheld-junction" value="" style="ellipse;html=1;aspect=fixed;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="771" y="124" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-label" value="Outside scope" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="550" y="147" width="115" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="evidence-label" value="Insufficient evidence" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="785" y="147" width="166" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="material-label" value="LEARNING MATERIAL" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="46" y="448" width="171" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="upload-label" value="Permitted upload" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="332" y="363" width="145" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="location-label" value="Passages and locations" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="785" y="363" width="188" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="measure-label" value="Test observations" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1303" y="363" width="125" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Solid arrows show the study and test flows. Dashed arrows carry a withholding reason." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=14;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="46" y="592" width="1160" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="request-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="A1" target="A2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="request-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="A2" target="A3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="request-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="A3" target="A4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="request-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="A4" target="A5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="request-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="A5" target="A6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="upload" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="A2" target="A7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="file-validation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="A7" target="A8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="extracted-evidence" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="A8" target="A9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="retrieval-source" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="A9" target="A4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="out-of-scope" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=none;endFill=1;endSize=7;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="A3" target="withheld-junction">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="541" y="127" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="missing-evidence" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=none;endFill=1;endSize=7;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="A4" target="withheld-junction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="withheld-status" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="withheld-junction" target="A6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1291" y="127" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="evaluation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.55;endArrow=block;endFill=1;endSize=7;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="A6" target="A10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
