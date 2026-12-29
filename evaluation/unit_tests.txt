@@ -1,0 +1,20 @@
+test_home_serves_the_application (test_studypilot.HttpTests.test_home_serves_the_application) ... ok
+test_invalid_request_returns_machine_readable_error (test_studypilot.HttpTests.test_invalid_request_returns_machine_readable_error) ... ok
+test_upload_query_and_citation_through_http (test_studypilot.HttpTests.test_upload_query_and_citation_through_http) ... ok
+test_overview_preserves_original_section_order (test_studypilot.MaterialTests.test_overview_preserves_original_section_order) ... ok
+test_pdf_extracts_text_and_page_number (test_studypilot.MaterialTests.test_pdf_extracts_text_and_page_number) ... ok
+test_quiz_can_be_answered_from_source (test_studypilot.MaterialTests.test_quiz_can_be_answered_from_source) ... ok
+test_ranker_abstains_without_match (test_studypilot.MaterialTests.test_ranker_abstains_without_match) ... ok
+test_ranking_across_languages (test_studypilot.MaterialTests.test_ranking_across_languages) ... ok
+test_rejects_bad_file_formats (test_studypilot.MaterialTests.test_rejects_bad_file_formats) ... ok
+test_rejects_encrypted_and_image_only_pdfs (test_studypilot.MaterialTests.test_rejects_encrypted_and_image_only_pdfs) ... ok
+test_utf8_markdown_preserves_chinese_and_locations (test_studypilot.MaterialTests.test_utf8_markdown_preserves_chinese_and_locations) ... ok
+test_citation_validation (test_studypilot.ModelTests.test_citation_validation) ... ok
+test_non_english_draft_retains_source_output (test_studypilot.ModelTests.test_non_english_draft_retains_source_output) ... ok
+test_unavailable_ollama_returns_fallback (test_studypilot.ModelTests.test_unavailable_ollama_returns_fallback) ... ok
+test_unmatched_query_skips_ollama (test_studypilot.ModelTests.test_unmatched_query_skips_ollama) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.583s
+
+OK

@@ -2,44 +2,91 @@
 
 **SAIA3113 — AI Engineering | Individual Semester Project**
 
-StudyPilot AI is a proposed multilingual, document-grounded study companion for Universiti Teknologi Malaysia (UTM) students. Students upload learning materials they are permitted to use and receive source-linked summaries, explanations, concept representations, practice questions, and answer feedback.
+StudyPilot AI is a multilingual, document-grounded study companion for Universiti Teknologi Malaysia (UTM) students. The local prototype helps students understand permitted learning materials, prepare revision notes and practise questions using traceable source passages.
 
 ## Current status
 
-**Stage:** Topic 1 / Lab 1 project scoping  
-**Status:** Initial project scope prepared. Application implementation and evaluation are planned for later coursework topics; this repository does not claim a completed production application.
+The Week 1 project plan and group submissions are archived under `docs/lab1/`. The repository also contains a local prototype and the recorded pilot evaluation. The Week 1 Part C scope describes planned work. The [current prototype scope](docs/week1_project_scope.md) and [evaluation results](evaluation/results.json) describe the later implementation and checks.
+
+## Problem statement
+
+Students often need to turn lecture notes into usable revision and recall practice. StudyPilot AI links relevant source excerpts, short revision cards and interactive questions to the original file and location.
+
+## Evidence of the problem
+
+- A broad review found that common study techniques such as rereading and highlighting were of limited utility overall, while practice testing and spaced study had stronger support. [Dunlosky et al. (2013)](https://doi.org/10.1177/1529100612453266)
+- A foreign-language vocabulary experiment found improved delayed recall from repeated retrieval practice after initial learning. [Karpicke and Roediger (2008)](https://doi.org/10.1126/science.1152408)
+
+## Initial related work
+
+- Google NotebookLM demonstrates source-grounded chat and study aids. StudyPilot's coursework evaluation requires a locally inspectable pipeline. [Google documentation](https://support.google.com/gemininotebook/answer/16179559)
+- Quizlet supports AI-generated practice tests from uploaded notes. This project also exposes the source excerpt and location during learning and practice. [Quizlet documentation](https://help.quizlet.com/hc/en-ca/articles/25946589648013-Studying-with-Practice-Tests)
+- OpenStax publishes structured learning strategies for college students. Although suitable as a seed source, the textbook itself cannot tailor practice to a student's uploaded notes. [OpenStax College Success](https://openstax.org/books/college-success/pages/6-2-studying)
+
+## Engineering gap and project objectives
+
+The project asks whether a small, transparent local workflow can support multiple study activities from the same evidence in three languages. The objectives are to design traceable ingestion and retrieval, develop source-backed explanations and revision practice, and measure relevance, abstention, citation consistency and latency by language. The primary users are UTM undergraduates.
+
+## Data sources
+
+- [OpenStax College Success §6.2](https://openstax.org/books/college-success/pages/6-2-studying)
+- [OpenStax Psychology 2e §8.4](https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory)
+- [IES practice guide on organising instruction and study](https://ies.ed.gov/ncee/wwc/practiceguide/1)
+
+See the [source register](data/README.md) for provenance and sample-note details.
+
+## Run locally
+
+With Python 3.11 or newer, run these commands from the project directory.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m src.server
+```
+
+On macOS or Linux, use `.venv/bin/python` for the last two commands. Open [StudyPilot AI](http://127.0.0.1:8765). Switch between English, Chinese and Malay, then use an included sample or upload a selectable-text PDF, UTF-8 TXT or Markdown file. Uploads support 4 MB, 50 PDF pages and up to 70,000 characters of extracted text per active file. Use the same language as the source for best retrieval. The app retains the source language in excerpts and practice questions.
+
+Enter a topic or question to rank relevant passages, or leave it blank for a short overview. **Learn** shows the source map and passages. **Revise** shows key-idea cards. **Practise** lets you check short recall answers and reveal the source answer.
+
+### Optional English AI explanation
+
+The core application works offline after installing the Python dependency. To use the English AI draft, install [Ollama](https://docs.ollama.com/quickstart), make `llama3.2:1b` available with `ollama pull llama3.2:1b`, and start Ollama locally. The app connects to loopback port 11434 by default. If Ollama runs on a different local port, set `STUDYPILOT_OLLAMA_PORT` before starting StudyPilot. The draft sends only the typed question and up to three matching excerpts to the local model. Check AI draft claims against the passages. The app checks source IDs and falls back to the extracts if the local model is unavailable or its response fails validation.
+
+### Reproduce checks
+
+```powershell
+python -m unittest discover -s tests -v
+python -m evaluation.run --output evaluation/reproduced_results.json
+```
+
+Add `--model` to the evaluation command while Ollama is available to test the optional English draft. The separate output path preserves the [pilot results cited in the report](evaluation/results.json). The final audit includes the [test log](evaluation/release_unit_tests.txt), [browser checks](evaluation/release_browser_checks.json), and [evaluation rerun](evaluation/release_results.json).
 
 ## Lab 1 deliverables
 
-| Part | Work | Location |
-|---|---|---|
-| A | Group observation of ChatGPT | [Part A](docs/lab1/part-a/) |
-| B | Original group conceptual AI system map | [Part B](docs/lab1/part-b/) |
-| C | Individual StudyPilot AI project scope | [Part C](docs/lab1/part-c/) |
+| Part | Work | Files |
+| --- | --- | --- |
+| A | Original group observation of ChatGPT | [Part A](docs/lab1/part-a/) · [Observation sheet](docs/lab1/part-a/week1_observation_sheet.md) |
+| B | Original group conceptual AI system map | [Part B](docs/lab1/part-b/) · [PNG](docs/lab1/part-b/week1_system_map.png) · [Editable Draw.io](docs/lab1/part-b/week1_system_map.drawio) · [Notes](docs/lab1/part-b/week1_system_map_notes.md) |
+| C | Individual StudyPilot AI Week 1 proposal | [Part C](docs/lab1/part-c/) · [Markdown scope](docs/lab1/part-c/week1_project_scope.md) · [Word scope](docs/lab1/part-c/StudyPilot_AI_Week1_Project_Scope.docx) |
 
-Part A and Part B preserve the original group coursework. Part C contains the individual StudyPilot AI project scope.
+The combined academic report is available in [Word](docs/lab1/StudyPilot_AI_Lab1_Report_Final.docx) and [PDF](docs/lab1/StudyPilot_AI_Lab1_Report_Final.pdf).
 
 ## Repository structure
 
 ```text
-studypilot-ai/
-├── README.md
-├── docs/
-│   └── lab1/
-│       ├── part-a/
-│       ├── part-b/
-│       └── part-c/
-├── data/
-├── src/
-├── notebooks/
-├── prompts/
-└── evaluation/
+docs/lab1/   Original submissions and final academic report
+docs/        Current prototype scope
+data/        Source register and permitted sample material
+src/         Local application
+notebooks/   Reserved for later coursework
+prompts/     Versioned local model prompt
+evaluation/  Pilot results, reproduction script and evidence
+tests/       Automated checks
 ```
 
 ## Responsible data use
 
-Only upload and process learning materials that the user is permitted to use. Do not commit private student uploads, personal data, credentials, lecturer-only materials, or copyrighted materials without redistribution permission. Record source, licence, version/date, and permitted use for any sample data.
+Only upload and process learning materials that the user is permitted to use. Keep private student uploads, credentials and lecturer-only materials out of the repository. Record the source, licence, version or date, and permitted use for any redistributed sample data.
 
-## Development note
-
-Implementation, experiments, and evaluation evidence will be added in later topics when completed and verified. Planned work must be clearly distinguished from measured results.
+The official private GitHub destination is [StudyPilot AI](https://github.com/npz5868b-afk/studypilot-ai).

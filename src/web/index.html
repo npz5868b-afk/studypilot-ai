@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyPilot AI</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <div class="wordmark">StudyPilot <span>AI</span></div>
+      <label class="language"><span data-label="language">Language</span>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ms">Bahasa Melayu</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-label="title">Study from your material</h1>
+      <p data-label="subtitle">Find relevant explanations, make revision notes and practise with your own lecture material.</p>
+    </section>
+    <div class="workspace">
+      <aside class="panel inputs" aria-labelledby="materials-heading">
+        <h2 id="materials-heading" data-label="materials">Study material</h2>
+        <label class="upload" for="file">
+          <strong data-label="upload">Upload a file</strong>
+          <small>PDF · TXT · MD · 4 MB</small>
+          <input id="file" type="file" accept=".pdf,.txt,.md">
+        </label>
+        <p class="filename" id="filename"></p>
+        <button type="button" class="plain" id="sample" data-label="sample">Use sample notes</button>
+        <form id="query-form">
+          <label for="topic" data-label="topic">Topic or question</label>
+          <textarea id="topic" rows="3" maxlength="240"></textarea>
+          <button class="primary" id="study" type="submit" data-label="run">Find study material</button>
+          <button class="secondary" id="explain" type="button" data-label="explain">Draft an AI explanation</button>
+          <small data-label="privacy">Files are processed on this computer. The optional AI draft uses a local model.</small>
+        </form>
+      </aside>
+      <section class="panel output" aria-labelledby="output-heading" aria-busy="false">
+        <h2 id="output-heading" data-label="results">Study workspace</h2>
+        <nav class="tabs" aria-label="Study workspace">
+          <button type="button" data-tab="learn" aria-pressed="true" data-label="learn">Learn</button>
+          <button type="button" data-tab="revise" aria-pressed="false" data-label="revise">Revise</button>
+          <button type="button" data-tab="practice" aria-pressed="false" data-label="practice">Practise</button>
+        </nav>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div id="result"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

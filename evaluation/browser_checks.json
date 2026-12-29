@@ -1,0 +1,16 @@
+{
+  "run_utc": "2026-12-29T04:35:46.041Z",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "checks": [
+    "English query returned the expected passage and source location.",
+    "Chinese practice rejected an incorrect answer and accepted the source term.",
+    "Malay PDF uploaded through the browser and produced a revision card citing page 1.",
+    "390-pixel viewport had no horizontal overflow.",
+    "The page emitted no uncaught JavaScript exceptions or external network requests."
+  ],
+  "screenshots": [
+    "evidence/01-english-source-retrieval.png",
+    "evidence/02-chinese-practice.png",
+    "evidence/03-malay-pdf-revision.png"
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "run_utc": "2026-12-29T04:32:16+00:00",
+  "python": "3.14.4",
+  "system": "Windows",
+  "test_corpus": "Three parallel sample files, each with the same three study concepts",
+  "timing_scope": "File extraction, ranking and quiz creation in process. Model and browser excluded.",
+  "summary": {
+    "retrieval_top1": [
+      9,
+      9
+    ],
+    "unrelated_abstention": [
+      6,
+      6
+    ],
+    "median_elapsed_ms": 2.053,
+    "source_backed_quizzes": [
+      9,
+      9
+    ]
+  },
+  "per_language": {
+    "en": {
+      "retrieval_top1": [
+        3,
+        3
+      ],
+      "unrelated_abstention": [
+        2,
+        2
+      ],
+      "median_elapsed_ms": 2.609,
+      "source_backed_quizzes": [
+        3,
+        3
+      ]
+    },
+    "zh": {
+      "retrieval_top1": [
+        3,
+        3
+      ],
+      "unrelated_abstention": [
+        2,
+        2
+      ],
+      "median_elapsed_ms": 2.053,
+      "source_backed_quizzes": [
+        3,
+        3
+      ]
+    },
+    "ms": {
+      "retrieval_top1": [
+        3,
+        3
+      ],
+      "unrelated_abstention": [
+        2,
+        2
+      ],
+      "median_elapsed_ms": 2.042,
+      "source_backed_quizzes": [
+        3,
+        3
+      ]
+    }
+  },
+  "cases": [
+    {
+      "language": "en",
+      "query": "What is interleaving?",
+      "expected_top": "S001",
+      "actual_top": "S001",
+      "returned_ids": [
+        "S001"
+      ],
+      "passed": true,
+      "elapsed_ms": 3.031,
+      "quiz_count": 1,
+      "source_backed_quiz_count": 1
+    },
+    {
+      "language": "en",
+      "query": "How can I link new information to knowledge I already have?",
+      "expected_top": "S002",
+      "actual_top": "S002",
+      "returned_ids": [
+        "S002"
+      ],
+      "passed": true,
+      "elapsed_ms": 6.547,
+      "quiz_count": 1,
+      "source_backed_quiz_count": 1
+    },
+    {
+      "language": "en",
+      "query": "How should I distribute my study sessions across time?",
+      "expected_top": "S003",
+      "actual_top": "S003",
+      "returned_ids": [
+        "S003"
+      ],
+      "passed": true,
+      "elapsed_ms": 2.609,
+      "quiz_count": 1,
+      "source_backed_quiz_count": 1
+    },
+    {
+      "language": "en",
+      "query": "What is the capital of Portugal?",
+      "expected_top": null,
+      "actual_top": null,
+      "returned_ids": [],
+      "passed": true,
+      "elapsed_ms": 1.557,
+      "quiz_count": 0,
+      "source_backed_quiz_count": 0
+    },
+    {
+      "language": "en",
+      "query": "Which GPU should I buy?",
+      "expected_top": null,
+      "actual_top": null,
+      "returned_ids": [],
+      "passed": true,
+      "elapsed_ms": 1.543,
+      "quiz_count": 0,
+      "source_backed_quiz_count": 0
+    },
+    {
+      "language": "zh",
+      "query": "交错练习如何帮助选择解题方法？",
+      "expected_top": "S001",
+      "actual_top": "S001",
+      "returned_ids": [
+        "S001"
+      ],
+      "passed": true,
+      "elapsed_ms": 2.167,
+      "quiz_count": 1,
+      "source_backed_quiz_count": 1
+    },
+    {
+      "language": "zh",
+      "query": "什么是精细复述？",
+      "expected_top": "S002",
+      "actual_top": "S002",
+      "returned_ids": [
+        "S002"
+      ],
+      "passed": true,
+      "elapsed_ms": 2.053,
+      "quiz_count": 1,
+      "source_backed_quiz_count": 1
+    },
+    {
+      "language": "zh",
+      "query": "间隔学习为什么要过一段时间再复习？",
+      "expected_top": "S003",
+      "actual_top": "S003",
+      "returned_ids": [
+        "S003"
+      ],
+      "passed": true,
+      "elapsed_ms": 2.21,
+      "quiz_count": 1,
+      "source_backed_quiz_count": 1
+    },
+    {
+      "language": "zh",
+      "query": "火星距离地球多远？",
+      "expected_top": null,
+      "actual_top": null,
+      "returned_ids": [],
+      "passed": true,
+      "elapsed_ms": 1.73,
+      "quiz_count": 0,
+      "source_backed_quiz_count": 0
+    },
+    {
+      "language": "zh",
+      "query": "如何查询银行账户余额？",
+      "expected_top": null,
+      "actual_top": null,
+      "returned_ids": [],
+      "passed": true,
+      "elapsed_ms": 1.757,
+      "quiz_count": 0,
+      "source_backed_quiz_count": 0
+    },
+    {
+      "language": "ms",
+      "query": "Apakah latihan berselang-seli?",
+      "expected_top": "S001",
+      "actual_top": "S001",
+      "returned_ids": [
+        "S001"
+      ],
+      "passed": true,
+      "elapsed_ms": 2.436,
+      "quiz_count": 1,
+      "source_backed_quiz_count": 1
+    },
+    {
+      "language": "ms",
+      "query": "Bagaimana raptai elaboratif mengaitkan pengetahuan sedia ada?",
+      "expected_top": "S002",
+      "actual_top": "S002",
+      "returned_ids": [
+        "S002"
+      ],
+      "passed": true,
+      "elapsed_ms": 2.242,
+      "quiz_count": 1,
+      "source_backed_quiz_count": 1
+    },
+    {
+      "language": "ms",
+      "query": "Apakah pembelajaran berjarak dan bagaimana saya ulang kaji?",
+      "expected_top": "S003",
+      "actual_top": "S003",
+      "returned_ids": [
+        "S003"
+      ],
+      "passed": true,
+      "elapsed_ms": 2.042,
+      "quiz_count": 1,
+      "source_backed_quiz_count": 1
+    },
+    {
+      "language": "ms",
+      "query": "Apakah ibu negara Portugal?",
+      "expected_top": null,
+      "actual_top": null,
+      "returned_ids": [],
+      "passed": true,
+      "elapsed_ms": 1.68,
+      "quiz_count": 0,
+      "source_backed_quiz_count": 0
+    },
+    {
+      "language": "ms",
+      "query": "Berapa lama tempoh penerbangan ke Tokyo?",
+      "expected_top": null,
+      "actual_top": null,
+      "returned_ids": [],
+      "passed": true,
+      "elapsed_ms": 1.746,
+      "quiz_count": 0,
+      "source_backed_quiz_count": 0
+    }
+  ],
+  "limitation_probes": [
+    {
+      "language": "en",
+      "query": "Does interleaving guarantee that I will pass my exam?",
+      "expected_top": null,
+      "actual_top": null,
+      "returned_ids": [],
+      "passed": true,
+      "elapsed_ms": 1.997,
+      "quiz_count": 0,
+      "source_backed_quiz_count": 0
+    },
+    {
+      "language": "en",
+      "query": "Can I mix drills together instead of blocking?",
+      "expected_top": "S001",
+      "actual_top": null,
+      "returned_ids": [],
+      "passed": false,
+      "elapsed_ms": 2.149,
+      "quiz_count": 0,
+      "source_backed_quiz_count": 0
+    }
+  ],
+  "model_smoke": {
+    "question": "What is interleaving?",
+    "elapsed_ms": 7800.393,
+    "evidence": [
+      {
+        "id": "S001",
+        "source": "sample_notes.en.txt",
+        "location": "section 1",
+        "text": "Interleaving mixes related types of problems or topics within one study session. This can help you notice which method applies to each problem. To practise, alternate two familiar problem types and explain how you chose the method each time. [D1]"
+      }
+    ],
+    "response": {
+      "status": "draft",
+      "text": "Interleaving is a technique used in problem-solving where you alternate between different types of problems or topics within a single study session. This helps you identify which method is most suitable for each problem.",
+      "citations": [
+        "S001"
+      ],
+      "model": "llama3.2:1b"
+    }
+  }
+}

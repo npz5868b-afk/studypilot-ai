@@ -1,0 +1,19 @@
+{
+  "run_utc": "2026-12-29T05:13:12.358Z",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "fixtures": {
+    "txt": "Bundled English sample notes.",
+    "markdown": "Bundled Chinese sample notes as a UTF-8 Markdown file.",
+    "pdf": "Two-page test PDF, with the Malay sample on the second page."
+  },
+  "checks": [
+    "StudyPilot started and rendered the English sample in Chrome.",
+    "TXT upload and English Learn retrieval returned the expected excerpt, S002 and section 2.",
+    "The unrelated English query showed the no-match message with no result.",
+    "The optional local English AI returned a real cited draft and retained the source excerpt.",
+    "UTF-8 Markdown upload returned the correct Chinese excerpt, and Practise checked wrong and correct answers and revealed the answer.",
+    "Malay text PDF upload and Revise showed a key idea and the expandable source excerpt with a page 2 citation.",
+    "At 390 pixels the page did not overflow horizontally. There were no uncaught JavaScript exceptions or external browser requests."
+  ],
+  "model_draft": "AI draft · Check against the extractsInterleaving is a technique used in problem-solving where you alternate between different types of problems or topics within a single study session. This helps you identify which method is most suitable for each problem.S001"
+}
