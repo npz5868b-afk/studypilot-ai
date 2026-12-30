@@ -1,0 +1,14 @@
+{
+  "input_records": 7,
+  "clean_records": 7,
+  "excluded_records": 0,
+  "exact_duplicate_rows": 0,
+  "hard_rule_failures": 0,
+  "manual_review_warnings": 3,
+  "decision": "GO WITH CONDITIONS",
+  "source_counts": [
+    {"source_id": "S01", "source": "student_handbook_demo.pdf", "chunks": 5, "percent": 71.4285714286},
+    {"source_id": "S02", "source": "faq_demo.txt", "chunks": 2, "percent": 28.5714285714}
+  ],
+  "note": "Pandera schema is included in the notebook. Local saved execution used fallback checks because the build runtime had no package-index access; rerun in Colab for actual Pandera execution."
+}
