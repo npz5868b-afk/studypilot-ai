@@ -1,0 +1,441 @@
+{
+  "started_at_utc": "2026-12-30T07:51:20.227787+00:00",
+  "environment": {
+    "execution": "Local Jupyter",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 28,
+    "ram": {
+      "total_bytes": 16869548032,
+      "available_before_bytes": 2263343104
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "memory_total_mib": 6141,
+        "memory_free_before_mib": 4650,
+        "driver_version": "617.14"
+      }
+    ],
+    "psutil": "7.2.2",
+    "runtime": "0.40.26",
+    "endpoint": "http://127.0.0.1:11489",
+    "transport": "direct loopback, proxy and redirects disabled",
+    "options": {
+      "temperature": 0,
+      "top_k": 1,
+      "top_p": 1,
+      "seed": 42,
+      "num_ctx": 2048,
+      "num_predict": 160,
+      "num_thread": 8
+    },
+    "one_request_at_a_time": true
+  },
+  "locked_sha256": {
+    "evaluation/week5_private_eval.json": "8f86d9213534da92672d493eaebb7b2a174f3a5464fd82821f214822ecc269ab",
+    "docs/week5_protocol.md": "a0a1ea9b95c9c5f10fa22b6e1ffdc2ecbb33e35355a8789697f674bde9397740",
+    "evaluation/week5_candidates.json": "fe1bb1286805310410923bf30766705a6a27c4fd49caa6172d35c2c3eb0d515b"
+  },
+  "candidates": {
+    "qwen2.5:0.5b-instruct-q4_K_M": {
+      "item_id": "SMOKE",
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "prompt_sha256": "24570bc1ef9fa3bd2b96ba0e2b3a73d3d3c347b09c0baade8787c63b6e8246cd",
+      "attempted": true,
+      "status": "ERROR",
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "attempt_elapsed_ms": 90074.049,
+      "error": "TimeoutError: timed out",
+      "package_bytes": 397821319,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "494.03M",
+        "quantization_level": "Q4_K_M"
+      },
+      "resident_bytes": 454547209,
+      "resident_vram_bytes": 454547209,
+      "model_context_length": 2048
+    },
+    "smollm2:360m-instruct-q4_K_M": {
+      "status": "ERROR",
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+    },
+    "llama3.2:1b": {
+      "status": "ERROR",
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+    }
+  },
+  "results": [
+    {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "item_id": "SP01",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "TimeoutError: timed out",
+      "prompt_sha256": "420fb519bd4afb859b9d7beff24a9409c81bc4b8521569125beadc9181d73665"
+    },
+    {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "item_id": "SP02",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "TimeoutError: timed out",
+      "prompt_sha256": "849305baf134f7cff52e71118e6751fd80efb982f2f9ac45ba075fed1ac9d586"
+    },
+    {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "item_id": "SP03",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "TimeoutError: timed out",
+      "prompt_sha256": "ead7de19be0075ccc3a33f07f57f380ba93daa646dd325cf8e4729baa2783172"
+    },
+    {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "item_id": "SP04",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "TimeoutError: timed out",
+      "prompt_sha256": "f279381d08a8f2c30d54780518b0e18fe92496414e8d71db3e922e7932b16110"
+    },
+    {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "item_id": "SP05",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "TimeoutError: timed out",
+      "prompt_sha256": "010b9de0333f976a3700d10e988a40f05b7b735687d85042d0a7fc3bd43b0c4f"
+    },
+    {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "item_id": "SP06",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "TimeoutError: timed out",
+      "prompt_sha256": "8f597c9c7db6ff9f95a8720158569406843cbecb16c90d11975bc5cbb67583e3"
+    },
+    {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "item_id": "SP07",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "TimeoutError: timed out",
+      "prompt_sha256": "e9eee5ecf34db1bc9564f935ef381e2715551b0e9d8cce366690d859e6071cb6"
+    },
+    {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "item_id": "SP08",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "TimeoutError: timed out",
+      "prompt_sha256": "eeca3b20208f96c8a9a14275a88fd8de41a350da90d44e7324ceed9acbe9b63e"
+    },
+    {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "item_id": "SP09",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "TimeoutError: timed out",
+      "prompt_sha256": "5e5d7bd4d94c503a6f50498a13a7982017c07b38203fd2003a670b60695ab323"
+    },
+    {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "item_id": "SP10",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "TimeoutError: timed out",
+      "prompt_sha256": "73051f8c763fb0f122d8b0e0f5d75150aff101336ad5255151dd965979b093d6"
+    },
+    {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "model_digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+      "item_id": "SP01",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "420fb519bd4afb859b9d7beff24a9409c81bc4b8521569125beadc9181d73665"
+    },
+    {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "model_digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+      "item_id": "SP02",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "849305baf134f7cff52e71118e6751fd80efb982f2f9ac45ba075fed1ac9d586"
+    },
+    {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "model_digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+      "item_id": "SP03",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "ead7de19be0075ccc3a33f07f57f380ba93daa646dd325cf8e4729baa2783172"
+    },
+    {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "model_digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+      "item_id": "SP04",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "f279381d08a8f2c30d54780518b0e18fe92496414e8d71db3e922e7932b16110"
+    },
+    {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "model_digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+      "item_id": "SP05",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "010b9de0333f976a3700d10e988a40f05b7b735687d85042d0a7fc3bd43b0c4f"
+    },
+    {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "model_digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+      "item_id": "SP06",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "8f597c9c7db6ff9f95a8720158569406843cbecb16c90d11975bc5cbb67583e3"
+    },
+    {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "model_digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+      "item_id": "SP07",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "e9eee5ecf34db1bc9564f935ef381e2715551b0e9d8cce366690d859e6071cb6"
+    },
+    {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "model_digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+      "item_id": "SP08",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "eeca3b20208f96c8a9a14275a88fd8de41a350da90d44e7324ceed9acbe9b63e"
+    },
+    {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "model_digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+      "item_id": "SP09",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "5e5d7bd4d94c503a6f50498a13a7982017c07b38203fd2003a670b60695ab323"
+    },
+    {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "model_digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+      "item_id": "SP10",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "73051f8c763fb0f122d8b0e0f5d75150aff101336ad5255151dd965979b093d6"
+    },
+    {
+      "tag": "llama3.2:1b",
+      "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "item_id": "SP01",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "420fb519bd4afb859b9d7beff24a9409c81bc4b8521569125beadc9181d73665"
+    },
+    {
+      "tag": "llama3.2:1b",
+      "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "item_id": "SP02",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "849305baf134f7cff52e71118e6751fd80efb982f2f9ac45ba075fed1ac9d586"
+    },
+    {
+      "tag": "llama3.2:1b",
+      "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "item_id": "SP03",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "ead7de19be0075ccc3a33f07f57f380ba93daa646dd325cf8e4729baa2783172"
+    },
+    {
+      "tag": "llama3.2:1b",
+      "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "item_id": "SP04",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "f279381d08a8f2c30d54780518b0e18fe92496414e8d71db3e922e7932b16110"
+    },
+    {
+      "tag": "llama3.2:1b",
+      "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "item_id": "SP05",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "010b9de0333f976a3700d10e988a40f05b7b735687d85042d0a7fc3bd43b0c4f"
+    },
+    {
+      "tag": "llama3.2:1b",
+      "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "item_id": "SP06",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "8f597c9c7db6ff9f95a8720158569406843cbecb16c90d11975bc5cbb67583e3"
+    },
+    {
+      "tag": "llama3.2:1b",
+      "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "item_id": "SP07",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "e9eee5ecf34db1bc9564f935ef381e2715551b0e9d8cce366690d859e6071cb6"
+    },
+    {
+      "tag": "llama3.2:1b",
+      "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "item_id": "SP08",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "eeca3b20208f96c8a9a14275a88fd8de41a350da90d44e7324ceed9acbe9b63e"
+    },
+    {
+      "tag": "llama3.2:1b",
+      "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "item_id": "SP09",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "5e5d7bd4d94c503a6f50498a13a7982017c07b38203fd2003a670b60695ab323"
+    },
+    {
+      "tag": "llama3.2:1b",
+      "model_digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+      "item_id": "SP10",
+      "status": "Not Tested",
+      "attempted": false,
+      "completed": false,
+      "output": null,
+      "latency_ms": null,
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "prompt_sha256": "73051f8c763fb0f122d8b0e0f5d75150aff101336ad5255151dd965979b093d6"
+    }
+  ],
+  "finished_at_utc": "2026-12-30T07:54:04.395156+00:00"
+}

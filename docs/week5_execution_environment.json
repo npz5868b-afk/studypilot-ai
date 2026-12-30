@@ -1,0 +1,34 @@
+{
+  "execution": "Local Jupyter",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logical_cpus": 28,
+  "ram": {
+    "total_bytes": 16869548032,
+    "available_before_bytes": 2100158464
+  },
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "memory_total_mib": 6141,
+      "memory_free_before_mib": 4642,
+      "driver_version": "617.14"
+    }
+  ],
+  "psutil": "7.2.2",
+  "runtime": "0.40.26",
+  "endpoint": "http://127.0.0.1:11490",
+  "transport": "direct loopback, proxy and redirects disabled",
+  "options": {
+    "temperature": 0,
+    "top_k": 1,
+    "top_p": 1,
+    "seed": 42,
+    "num_ctx": 2048,
+    "num_predict": 160,
+    "num_thread": 8,
+    "num_gpu": 0
+  },
+  "one_request_at_a_time": true
+}

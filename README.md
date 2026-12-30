@@ -115,6 +115,20 @@ python -m jupyter lab notebooks/week4_quality.ipynb
 Run from the repository root or open the notebook in Colab with the Part A or combined ZIP as its input. Both contain the registered guide PDFs so their full-file fingerprints and original pages can be verified. For independent verification of S01 and S02, set `STUDYPILOT_WEEK4_RAW_ARCHIVE` to the authorised `Topic_3_Dummy_Datasets.zip` locally, or provide that archive alongside the coursework ZIP in Colab if authorised to do so. Without it, the notebook still checks the prepared handoff and both Topic 3 manifests, marks independent verification of S01 and S02 N.V., and verifies the spans for the two guides. The notebook writes the evidence, the reviewed pair, the separate comparison JSONL and a `week4_quality_outputs.zip` archive.
 
 
+## Lab 5 model selection
+
+Topic 5 compares three pinned local instruction models on ten English static-evidence cases from the seven approved Topic 4 chunks. The decision is **HOLD for generated-draft integration**. Qwen2.5 0.5B and SmolLM2 360M scored 0/10 each, and Llama 3.2 1B scored 1/10. All 30 CPU calls completed and were scored. The existing app configuration and evidence-view workflow are unchanged. Topic 6 should retest explicit scope handling and source validation before accepting a draft model. The synthetic trial leaves formal privacy, policy and multilingual acceptance unverified.
+
+| Part | Evidence |
+| --- | --- |
+| A | [Candidate evidence](docs/week5_candidate_evidence.md) · [Hard filters](docs/week5_hard_filter_matrix.csv) |
+| B | [Locked protocol](docs/week5_protocol.md) · [Ten-item specification](evaluation/week5_private_eval.json) · [Evaluated notebook](notebooks/week5_model_selection.ipynb) · [Results CSV](evaluation/week5_evaluation_results.csv) · [Raw run](evaluation/week5_run.json) · [GPU readiness attempt](evaluation/week5_gpu_attempt.json) · [Cost analysis](docs/week5_cost_analysis.md) |
+| C | [Model Selection Decision Record PDF](docs/week5_model_selection_decision_record.pdf) · [Markdown](docs/week5_model_selection_decision_record.md) |
+
+The notebook defaults to replaying the archived local evidence. Run it in Jupyter from the repository or the extracted Part B ZIP. The runner uses the standard library. Install `jupyterlab` for the notebook and `psutil` for optional RAM profiling. To run live, use a separate checkout or extracted copy and start Ollama with `OLLAMA_NO_CLOUD=1` and `OLLAMA_HOST=127.0.0.1:11490`. Install the three tags in the [candidate lock](evaluation/week5_candidates.json) and compare the local manifest hashes. Set `STUDYPILOT_WEEK5_LIVE=1` and `STUDYPILOT_WEEK5_PORT` to that port in the notebook environment. Re-adjudicate novel responses before interpreting them. The evidence record reports the actual CPU-only run and initial GPU timeout separately.
+
+All 36 regression and release tests passed (25 existing and 11 Topic 5 tests). Run `python -m unittest discover -s tests -v` with the existing application and Lab 4 dependencies installed.
+
 ## Repository structure
 
 ```text

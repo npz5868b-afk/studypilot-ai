@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Qwen2.5 0.5B",
+    "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+    "developer_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_card": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+    "registry": "https://ollama.com/library/qwen2.5:0.5b-instruct-q4_K_M",
+    "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "weights_digest": "sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+    "bytes": 397821319,
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "parameters": "494.03M",
+    "license": "Apache-2.0",
+    "capabilities": [
+      "completion",
+      "tools"
+    ],
+    "acquisition": {
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "exit_code": 0,
+      "setup_seconds": 27.0676025,
+      "checked_at_utc": "2026-12-30T07:46:07.1980678Z"
+    },
+    "verified_at_utc": "2026-12-30T07:51:12.665828+00:00"
+  },
+  {
+    "name": "SmolLM2 360M",
+    "tag": "smollm2:360m-instruct-q4_K_M",
+    "developer_model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "model_card": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct",
+    "registry": "https://ollama.com/library/smollm2:360m-instruct-q4_K_M",
+    "digest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+    "weights_digest": "sha256:9ab1ce2cb2faca2f83ec775648ae5bb5493184469d1efd3efdd8191ff78b4d8e",
+    "bytes": 270603315,
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "parameters": "361.82M",
+    "license": "Apache-2.0",
+    "capabilities": [
+      "completion"
+    ],
+    "acquisition": {
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "exit_code": 0,
+      "setup_seconds": 25.3388501,
+      "checked_at_utc": "2026-12-30T07:46:05.3196467Z"
+    },
+    "verified_at_utc": "2026-12-30T07:51:12.789836+00:00"
+  },
+  {
+    "name": "Llama 3.2 1B",
+    "tag": "llama3.2:1b",
+    "developer_model_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "model_card": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
+    "registry": "https://ollama.com/library/llama3.2:1b",
+    "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+    "weights_digest": "sha256:74701a8c35f6c8d9a4b91f3f3497643001d63e0c7a84e085bed452548fa88d45",
+    "bytes": 1321098329,
+    "quantization": "Q8_0",
+    "format": "gguf",
+    "parameters": "1.2B",
+    "license": "Llama 3.2 Community License",
+    "capabilities": [
+      "completion",
+      "tools"
+    ],
+    "acquisition": {
+      "status": "verified existing local cache",
+      "setup_seconds": null
+    },
+    "verified_at_utc": "2026-12-30T07:51:12.923268+00:00"
+  }
+]

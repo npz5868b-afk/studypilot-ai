@@ -18,3 +18,11 @@
 /docs/week4_*.csv text eol=lf
 /docs/week4_*.json text eol=lf
 /notebooks/week4_quality.ipynb text eol=lf
+
+# Keep Topic 5 request and evidence fingerprints stable across platforms.
+/docs/week5_*.md text eol=lf
+/docs/week5_*.json text eol=lf
+/docs/week5_*.csv text eol=lf
+/evaluation/week5_*.json text eol=lf
+/evaluation/week5_*.csv text eol=lf
+/notebooks/week5_model_selection.ipynb text eol=lf
