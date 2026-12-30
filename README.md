@@ -64,7 +64,7 @@ ollama pull qwen3-embedding:0.6b
 & './.venv/Scripts/python.exe' -m src.server --port 8765
 ~~~
 
-On the V2 checkout, set `STUDYPILOT_RETRIEVAL=v1` in the application terminal and restart to use the original keyword workflow. The Topic 6 commit on `main` already uses that workflow. [Detailed V2 reproduction instructions](docs/week7_reproducibility.md)
+On `main`, set `STUDYPILOT_RETRIEVAL=v1` in the application terminal and restart to use the original keyword workflow. The complete original Topic 6 V1 snapshot is available at `archive/topic6-v1`. [Detailed V2 reproduction instructions](docs/week7_reproducibility.md)
 
 ## Tests and evidence
 
@@ -115,10 +115,11 @@ The seven approved synthetic English chunks form the controlled corpus. Topic 7 
 
 ## Release branches and limitations
 
-| Branch | Status |
+| Reference | Status |
 | --- | --- |
-| [main](https://github.com/npz5868b-afk/studypilot-ai/tree/2ffdb10ced96e13cf478b703b2f6584547af87fa) | Topic 6 V1 baseline |
-| [topic7-v2](https://github.com/npz5868b-afk/studypilot-ai/tree/241469a1d1fcc5d044fce05db687bb7bf9ec36fe) | Topic 7 V2 submission |
-| [maintenance/repository-audit](https://github.com/npz5868b-afk/studypilot-ai/tree/maintenance/repository-audit) | Maintenance documentation and release verification on the V2 base |
+| [main](https://github.com/npz5868b-afk/studypilot-ai/tree/main) | Canonical StudyPilot AI V2 with the maintained setup, repository audit and complete coursework index |
+| [archive/topic6-v1](https://github.com/npz5868b-afk/studypilot-ai/tree/2ffdb10ced96e13cf478b703b2f6584547af87fa) | Original Topic 6 V1 baseline |
+| [topic7-v2](https://github.com/npz5868b-afk/studypilot-ai/tree/241469a1d1fcc5d044fce05db687bb7bf9ec36fe) | Original Topic 7 V2 submission |
+| [maintenance/repository-audit](https://github.com/npz5868b-afk/studypilot-ai/tree/49cb0700736acae72ad3aa36680d23edd7e88b02) | Repository audit snapshot before the promotion to `main` |
 
 The evidence supports controlled coursework use. Independent learning outcomes, multilingual generation, broad security behaviour, long-document performance and formal privacy acceptance remain unverified. Use authorised documents on a private local session. See the [release index](releases/README.md), [repository audit](docs/maintenance/Repository_Audit_Report.md) and [security and privacy audit](docs/maintenance/Security_and_Privacy_Audit.md).
