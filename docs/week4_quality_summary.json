@@ -1,14 +1,173 @@
 {
-  "input_records": 7,
-  "clean_records": 7,
-  "excluded_records": 0,
+  "records_before": 7,
+  "records_after": 7,
+  "changed_records": 0,
+  "source_counts": {
+    "S01": 5,
+    "S02": 2
+  },
+  "coverage_proxy_counts": {
+    "FAQ entries": 2,
+    "Handbook front matter": 1,
+    "Handbook sections": 4
+  },
+  "locations": 3,
+  "min_characters": 67,
+  "max_characters": 101,
+  "distinct_normalized_fingerprints": 7,
   "exact_duplicate_rows": 0,
-  "hard_rule_failures": 0,
-  "manual_review_warnings": 3,
-  "decision": "GO WITH CONDITIONS",
-  "source_counts": [
-    {"source_id": "S01", "source": "student_handbook_demo.pdf", "chunks": 5, "percent": 71.4285714286},
-    {"source_id": "S02", "source": "faq_demo.txt", "chunks": 2, "percent": 28.5714285714}
+  "hard_failures": 0,
+  "soft_flag_events": 4,
+  "flagged_records": 3,
+  "rules": [
+    {
+      "rule": "nonempty_text",
+      "dimension": "Completeness",
+      "severity": "error",
+      "condition": "Diagnostic is True",
+      "rationale": "A retrievable record needs nonblank text.",
+      "evaluated": 7,
+      "flagged": 0
+    },
+    {
+      "rule": "complete_metadata",
+      "dimension": "Completeness",
+      "severity": "error",
+      "condition": "Diagnostic is True",
+      "rationale": "All required metadata keys and a chunk ID must exist.",
+      "evaluated": 7,
+      "flagged": 0
+    },
+    {
+      "rule": "source_link",
+      "dimension": "Accuracy",
+      "severity": "error",
+      "condition": "Diagnostic is True",
+      "rationale": "ID, path, document ID, method and source digest must agree with lineage.",
+      "evaluated": 7,
+      "flagged": 0
+    },
+    {
+      "rule": "valid_locator",
+      "dimension": "Consistency",
+      "severity": "error",
+      "condition": "Diagnostic is True",
+      "rationale": "PDF rows need a positive page only and TXT rows a positive section only.",
+      "evaluated": 7,
+      "flagged": 0
+    },
+    {
+      "rule": "valid_span",
+      "dimension": "Accuracy",
+      "severity": "error",
+      "condition": "Diagnostic is True",
+      "rationale": "Offsets must be nonnegative and match the length of the prepared text.",
+      "evaluated": 7,
+      "flagged": 0
+    },
+    {
+      "rule": "valid_encoding",
+      "dimension": "Accuracy",
+      "severity": "error",
+      "condition": "Diagnostic is True",
+      "rationale": "The text must be NFC and free of replacement and control characters, except line feeds and tabs.",
+      "evaluated": 7,
+      "flagged": 0
+    },
+    {
+      "rule": "unique_id",
+      "dimension": "Uniqueness",
+      "severity": "error",
+      "condition": "Diagnostic is True",
+      "rationale": "Chunk IDs must identify just one record.",
+      "evaluated": 7,
+      "flagged": 0
+    },
+    {
+      "rule": "raw_span_agrees",
+      "dimension": "Accuracy",
+      "severity": "error",
+      "condition": "Diagnostic is True",
+      "rationale": "The text must agree exactly with the re-extracted normalized source span when the archive is available.",
+      "evaluated": 7,
+      "flagged": 0
+    },
+    {
+      "rule": "regular_whitespace",
+      "dimension": "Consistency",
+      "severity": "warning",
+      "condition": "Diagnostic is True",
+      "rationale": "Unexpected spacing merits inspection for extraction noise.",
+      "evaluated": 7,
+      "flagged": 0
+    },
+    {
+      "rule": "no_demo_heading",
+      "dimension": "Accuracy",
+      "severity": "manual review",
+      "condition": "Diagnostic is True",
+      "rationale": "A synthetic heading can be legitimate but should be distinguished from study content.",
+      "evaluated": 7,
+      "flagged": 2
+    },
+    {
+      "rule": "dated_edition",
+      "dimension": "Timeliness",
+      "severity": "manual review",
+      "condition": "Diagnostic is True",
+      "rationale": "An undated source needs a decision about currency and permitted use.",
+      "evaluated": 7,
+      "flagged": 2
+    }
   ],
-  "note": "Pandera schema is included in the notebook. Local saved execution used fallback checks because the build runtime had no package-index access; rerun in Colab for actual Pandera execution."
+  "raw_profiles": [
+    {
+      "source_id": "S01",
+      "raw_bytes": 1705,
+      "raw_sha256": "3dc6270e4a2d072afe07502c27c0bb71a2305bf2e020f01cc86fe96d7950ec5e",
+      "encoding": "PDF text layer",
+      "extracted_characters": 426,
+      "normalized_characters": 425,
+      "locator": "page",
+      "locations": 1,
+      "blank_locations": 0
+    },
+    {
+      "source_id": "S02",
+      "raw_bytes": 171,
+      "raw_sha256": "05461ed704d8c8cf8b7a609e2b4b4e7cb800a7fe16a68fe5805546a7b3e2f43f",
+      "encoding": "UTF-8 (strict)",
+      "extracted_characters": 171,
+      "normalized_characters": 170,
+      "locator": "section",
+      "locations": 2,
+      "blank_locations": 0
+    }
+  ],
+  "raw_spans_verified": 7,
+  "source_archive_sha256": "dae51200d4f1b2d202be77b8206f76392e894ed50ade05089acfa7daed0716a0",
+  "sha256": {
+    "data/prepared_chunks.jsonl": "8cfe6406d33451fb349a4fb38683e0862bbe17ed7364c0ec9bd1db5213b3ff71",
+    "data/chunks.pkl": "a9a775c4343c32a5305c242c871da2c7ed74b0baac30d7346b05c61b92a6e9a1",
+    "data/prepared_chunks_clean.jsonl": "8cfe6406d33451fb349a4fb38683e0862bbe17ed7364c0ec9bd1db5213b3ff71",
+    "data/chunks_clean.pkl": "a9a775c4343c32a5305c242c871da2c7ed74b0baac30d7346b05c61b92a6e9a1",
+    "data/week3_manifest.json": "f1b6d76ee24f4daf9d79e9925426e88621ed9e5812d059f20f542c2918bd1dea",
+    "data/processed/prepared_text.jsonl": "73c64f4979eb535b030dffa74a837e0702954ae154261af9424de954d8d27f62",
+    "data/pipeline_v1/documents/pipeline_manifest.json": "8f6c57a7010e79f16711697e1a94ceb3a64c7053fc291f789ff9cf2aa1a46b34",
+    "data/pipeline_v1/documents/prepared_text.jsonl": "73c64f4979eb535b030dffa74a837e0702954ae154261af9424de954d8d27f62"
+  },
+  "source_to_chunk_ids": {
+    "S01": [
+      "doc-6606dda1f8f8e794-0001",
+      "doc-6606dda1f8f8e794-0002",
+      "doc-6606dda1f8f8e794-0003",
+      "doc-6606dda1f8f8e794-0004",
+      "doc-6606dda1f8f8e794-0005"
+    ],
+    "S02": [
+      "doc-11dfcca7f7a35a8c-0001",
+      "doc-11dfcca7f7a35a8c-0002"
+    ]
+  },
+  "quality_gate": "GO WITH CONDITIONS"
 }

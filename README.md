@@ -92,14 +92,37 @@ The combined academic report is available in [Word](docs/lab1/StudyPilot_AI_Lab1
 
 The two private submission packages follow the Moodle entries for Parts A and B. Part B includes the Part C pipeline evidence. The raw classroom archive is held separately in authorised storage. The notebook documents the synthetic source configuration and provides an export of the verified data artefacts.
 
+## Lab 4 deliverables
+
+| Part | Work | Files |
+| --- | --- | --- |
+| A | Paired handoff, source re-extraction, quality inventory and Pandera validation | [Executed notebook](notebooks/week4_quality.ipynb) · [Input JSONL](data/prepared_chunks.jsonl) · [Input PKL](data/chunks.pkl) · [Inventory](docs/week4_quality_inventory.csv) · [Pandera cases](docs/week4_validation_failures.csv) · [Case triage](docs/week4_manual_review.csv) |
+| B | Exact duplicate review, source coverage, bias propagation and data governance | [Duplicate review](docs/week4_duplicate_review.csv) · [Source coverage](docs/week4_coverage_by_source.png) · [Coverage and governance](docs/week4_data_quality_report.md#4-representation-coverage-and-bias-assessment) |
+| C | Quality gate, verified exports and lineage | [Final quality report](docs/week4_data_quality_report.md) · [Run summary and SHA-256](docs/week4_quality_summary.json) · [Clean JSONL](data/prepared_chunks_clean.jsonl) · [Clean PKL](data/chunks_clean.pkl) |
+
+The Topic 7 (Week 9) input is the reviewed Topic 4 JSONL or its matching PKL. The seven chunks remain synthetic classroom fixtures. The quality gate permits controlled coursework development with the restrictions documented in the report.
+
+### Reproduce Lab 4
+
+Use a dedicated Python environment for the [Lab 4 dependencies](requirements-week4.txt). The saved notebook ran in Local Jupyter with Python 3.12.14 and Pandera 0.31.0.
+
+```powershell
+python -m pip install -r requirements-week4.txt jupyterlab
+python -m unittest discover -s tests -v
+python -m jupyter lab notebooks/week4_quality.ipynb
+```
+
+Run from the repository root or open the notebook in Colab with the Part A or combined ZIP as its input. For independent source extraction, set `STUDYPILOT_WEEK4_RAW_ARCHIVE` to the authorised `Topic_3_Dummy_Datasets.zip` locally, or provide that archive alongside the coursework ZIP in Colab if authorised to do so. Without the original archive, the notebook still checks both Topic 3 manifests and the prepared handoff, and marks independent raw-span extraction N.V. Reproduction saves CSV, JSON, PNG and cleaned corpus files. The notebook also writes `week4_quality_outputs.zip` with the execution outputs.
+
+
 ## Repository structure
 
 ```text
 docs/lab1/   Original submissions and final academic report
-docs/        Prototype scope and Topic 2–3 deliverables
-data/        Source register, sample notes, domain PDFs and Topic 3 prepared artefacts
+docs/        Prototype scope and Topics 2–4 deliverables
+data/        Source register, sample notes, domain PDFs and Topic 3 handoff and reviewed Topic 4 corpus
 src/         Local application
-notebooks/   Executed Topic 3 pipeline notebook
+notebooks/   Executed Topic 3 and Topic 4 notebooks
 prompts/     Versioned local model prompt
 evaluation/  Pilot results, reproduction script and evidence
 tests/       Automated checks

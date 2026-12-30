@@ -2,98 +2,93 @@
 
 SAIA3113 AI Engineering · Topic 4 · Pathway A — Documents
 
-**Evidence basis.** The final Topic 3 Part A and Part B packages contain two course-supplied synthetic English documents: `student_handbook_demo.pdf` (S01) and `faq_demo.txt` (S02). The prepared JSONL contains 7 chunks; the original JSONL SHA-256 is `73c64f4979eb535b030dffa74a837e0702954ae154261af9424de954d8d27f62`. The Topic 3 manifest records 2 sources, 3 locations, 7 chunks, 0 repeated text rows and a maximum chunk length of 101 characters. This is a small classroom fixture, not a representative set of real student lecture materials.
+The corpus consists of two synthetic English classroom documents from the SAIA3113 Topic 3 dummy dataset pack. S01 is `student_handbook_demo.pdf`, a one-page 2026 demo edition. S02 is `faq_demo.txt`, an undated UTF-8 FAQ with two sections. The original Part B and V1 prepared exports are byte-identical. Both manifests and the JSONL and PKL handoff were verified before validation. No student-uploaded materials or learning outcomes were used.
 
 ## 1. Data Quality Scorecard
 
-| Dimension | Rating | Evidence | Action / limitation |
+| Dimension | Rating (1–5 / N.V.) | Evidence | Action or limitation |
 |---|---:|---|---|
-| Completeness | 4 | All 7 chunks contain text, source ID/path, source fingerprint, character offsets and one page/section locator. | Preserve required metadata and validate other file types separately. |
-| Consistency | 4 | JSONL and PKL agree on all 7 IDs, text values and metadata; PDF uses page and TXT uses section. | Keep the conversion contract and pair check. |
-| Accuracy | N.V. | Topic 3 manifests preserve hashes and span lineage, but the final ZIP lacks raw PDF/TXT bytes for independent re-extraction here. Traceability is not factual authority. | Re-check spans against authorised raw files; verify institutional claims independently. |
-| Timeliness | N.V. | S01 is a “2026 Demo Edition”; S02 is undated. Neither is current authoritative university policy. | Keep version status visible; do not use the FAQ as current advice. |
-| Uniqueness | 5 | Whitespace-normalised SHA-256 found 0 exact duplicate groups among 7 chunks. | Near-duplicates, paraphrases and contradictory versions remain out of scope. |
+| Completeness | 5 | All 7 records contain text, an ID, required source metadata, offsets and a locator. | Keep these fields mandatory for later uploads. |
+| Consistency | 5 | All 7 JSONL and PKL records match. All locators follow the PDF page or TXT section convention, and the whitespace check found no anomalies. | Maintain the same pairing and location contract. |
+| Accuracy | 5 for source fidelity | Both original source hashes matched and 7/7 chunks matched their re-extracted normalized spans. | Institutional correctness is N.V. and would require independent authoritative evidence. |
+| Timeliness | N.V. | S01 is the 2026 demo edition and S02 has no verified date. | Record the version and check the responsible authority before relying on current policy. |
+| Uniqueness | 5 for exact matching | All 7 IDs and all 7 whitespace-normalized text fingerprints are distinct. | Semantic duplication, overlap and contradictory versions require separate review. |
 
-Ratings describe observable corpus properties, not system accuracy or fairness.
+A rating of 5 means every record met the stated fixture check. N.V. means Not Verified. These ratings describe this corpus and the named checks.
 
 ## 2. Validation and Data-Defect Findings
 
-Seven records were checked. Five hard structural rules covered non-empty text, source provenance, exactly one valid page/section locator, valid 64-character source fingerprint and positive character span. Each had **0 failures / 7 records (0%)**. The corruption/noise scan found 0 NUL/replacement characters and 0 excessive repeated-whitespace cases.
+The saved Local Jupyter run used Python 3.12.14 and Pandera 0.31.0 with lazy validation. The denominator is seven records for each rule. `week4_quality_inventory.csv` records per-chunk metadata and diagnostic values. `week4_validation_failures.csv` contains the individual Pandera events, `week4_manual_review.csv` records their case decisions, and `week4_quality_summary.json` holds denominators and hashes.
 
-| Rule | Records | Failures | Rate |
-|---|---:|---:|---:|
-| Non-empty text | 7 | 0 | 0% |
-| Source provenance | 7 | 0 | 0% |
-| Valid page/section locator | 7 | 0 | 0% |
-| Valid SHA-256 | 7 | 0 | 0% |
-| Valid character span | 7 | 0 | 0% |
-| Corruption/noise scan | 7 | 0 | 0% |
+| Quality concern | Pass condition and rationale | Flagged | Disposition |
+|---|---|---:|---|
+| Completeness | Each chunk has nonblank text to retrieve. | 0/7 (0%) | Hard fail |
+| Completeness | The chunk ID and required metadata are present for citations and review. | 0/7 (0%) | Hard fail |
+| Accuracy | Source ID, document ID, file, digest, preparation method and chunk mapping agree with lineage. | 0/7 (0%) | Hard fail |
+| Consistency | PDF has a positive page and TXT a positive section. Only the applicable locator is set. | 0/7 (0%) | Hard fail |
+| Accuracy | Start and end are nonnegative ordered offsets and their difference is the length of the chunk. | 0/7 (0%) | Hard fail |
+| Accuracy | Text is NFC and free of replacement characters and unexpected controls. | 0/7 (0%) | Hard fail |
+| Uniqueness | Every ID occurs once, preserving citation identity. | 0/7 (0%) | Hard fail |
+| Accuracy | Each chunk equals its normalized raw span after source SHA-256 and size verification. | 0/7 (0%) | Hard fail when raw archive is available |
+| Consistency | Spacing agrees with the Topic 3 normalizer. Unexpected whitespace can indicate extraction noise. | 0/7 (0%) | Warning |
+| Accuracy and context | The first line has no synthetic marker. A marker may be legitimate context requiring review. | 2/7 (28.57%) | Manual review |
+| Timeliness | A year is present in the recorded edition label. This screens for missing date evidence. | 2/7 (28.57%) | Manual review |
 
-Three manual warnings were retained: synthetic handbook content; an undated FAQ; and an FAQ answer whose institutional authority is not independently established. They are recorded in `week4_manual_review.csv`, not treated as structural failures. The notebook includes a Pandera schema and automatically installs Pandera in Colab. This offline build runtime could not access the package index, so the saved local execution used deterministic fallback checks. **Run the notebook in Colab to capture actual Pandera execution evidence before calling the lab fully verified.** No missing, corrupted or noisy text defect was observed in these seven records; that does not guarantee future uploads are defect-free.
+The run found no missing required values, corruption, whitespace noise or inconsistent locators. Two rows carry an undated source label. Their currency is uncertain, with no basis to classify them as stale. Four review events cover three unique chunks. The S01 front matter is a valid exception and was retained. S02 section 1 is labelled synthetic and undated, while S02 section 2 contains a complete short answer from the same undated source. Both were retained for a synthetic trial only. The PDF yielded 426 extracted characters and 425 after normalization. Strict UTF-8 decoding yielded 171 TXT characters and 170 after normalization. No blank source location was found.
 
 ## 3. Duplicate and Anomaly Findings
 
-Whitespace-normalised exact-text hashing found 0 duplicate records and 7 unique chunks. The duplicate CSV contains its header and no data rows. This does not detect paraphrases, semantic duplicates, contradictory versions or overlapping passages. No chunk was removed; the clean JSONL and PKL preserve all 7 records and provenance.
+SHA-256 on text with collapsed whitespace found seven distinct fingerprints and zero exact duplicate rows. The duplicate review CSV has a header and no cases. If identical passages arise later, each source and locator will be reviewed before any removal so valid citations are retained. The prepared spans contain 67–101 characters. The 67-character FAQ excerpt contains a question and its answer. No arbitrary minimum length was used. No contradiction was apparent within these two classroom texts. Neither semantic similarity nor contradictions were tested exhaustively.
+
+There were seven chunks before and after review, zero records changed and zero records removed. The clean JSONL and PKL were read back, aligned in order and revalidated. Source IDs, hashes and all three distinct locations remain available. Both Topic 3 manifests still point to their original exports. The two clean files and the handoff files have individual SHA-256 values in `week4_quality_summary.json`.
 
 ## 4. Representation, Coverage, and Bias Assessment
 
-| Required area | Expected evidence | Actual evidence | Potential gap |
-|---|---|---|---|
-| Traceability (FR2) | Source and page/section for every passage | 7/7 records have a source and locator | Raw source bytes are not in the final Part B ZIP for independent re-extraction. |
-| Language coverage | English, simplified Chinese and Bahasa Melayu examples | English only; 2 synthetic sources | Chinese/Malay coverage and language parity cannot be assessed. |
-| Study-topic coverage | Topics from active learner documents | Registration, attendance, graduation, academic support and FAQ examples | Cannot represent the breadth of real UTM lecture material. |
-| Current applicability | Identifiable current sources for time-sensitive claims | Demo edition and undated synthetic FAQ | Not suitable evidence for current university policy. |
+For controlled development the corpus should exercise a traceable passage from each available format. For actual StudyPilot use it needs relevant authorised learning materials across the learner’s topics and the three supported retrieval languages. Policy-sensitive queries also need a current authoritative source.
 
-Source distribution is 5/7 (71.43%) for S01 and 2/7 (28.57%) for S02. Unequal counts are descriptive and do not prove unfairness or inadequate coverage.
-
-**Risk 1 — Representation/source-selection.** Two synthetic English documents → English-only corpus → no tested Chinese/Malay source examples or real lecture-note diversity → learners using other languages or layouts may receive weaker evidence. Mitigation: add authorised matched-language and varied-layout fixtures; test matched retrieval under EC01/EC02.
-
-**Risk 2 — Timeliness/historical context.** S02 has no date and S01 is a demo edition → currency is uncertain → retrieval may present a classroom example as current advice. Mitigation: require version/date and authority metadata; abstain on current-policy questions without verified sources; test RAI2/RAI3 and EC04/EC05.
-
-**Risk 3 — Measurement/chunking proxy.** Paragraph-aware chunking and document length influence counts → chunk percentages may be mistaken for topic coverage → reviewers may draw misleading conclusions. Mitigation: inspect full sections and topic evidence; do not equate chunk share with fairness.
-
-These are data-level risks, not measured downstream unfairness. System-level effects require later testing, including Topic 8.
-
-## 5. Privacy, Consent, Rights/Access, and Governance
-
-| Question | Evidence/status | Action |
+| Required area | Expected evidence | Actual evidence and gap |
 |---|---|---|
-| Owner/version/provenance | Course-supplied synthetic pack; S01 demo edition; S02 undated; hashes recorded | Student maintains source register; S02 date remains N.V. |
-| Rights/access | Inventory records classroom practice and authorised local storage; broader redistribution rights are not established | Keep within coursework scope; verify before external redistribution. |
-| Personal/sensitive data | No apparent personal identifiers in the 7 chunks | Re-check future user uploads; do not generalise this finding. |
-| Consent | No participant data in this synthetic fixture; consent N/A | Obtain consent if later evaluation collects participant data. |
-| Update/retention/removal | S02 lacks version date; coursework exports are retained in repo | Student maintains versions and defines replacement/expiry rules for future authoritative sources. |
+| Source and location | PDF page and TXT section traceable to the source | 7/7 verified, across one PDF page and two TXT sections. |
+| Language coverage | English, Simplified Chinese and Bahasa Melayu learning materials | Two synthetic English sources. Chinese and Malay have no examples in this corpus. |
+| Learning-topic coverage | Varied topics and structures from authorised student materials | Handbook and FAQ examples about registration, attendance, graduation and academic support. These are fixture topics. |
+| Current applicability | Identifiable and current sources for time-sensitive claims | One demo edition and one undated FAQ. Current applicability is N.V. |
 
-“Course-supplied” is not treated as proof of public-domain redistribution rights. Rights beyond classroom use remain to be verified.
+S01 contributes 5/7 chunks (71.43%) and S02 contributes 2/7 (28.57%), as shown in `week4_coverage_by_source.png`. A structural proxy yields one handbook front-matter chunk, four handbook section chunks and two FAQ entry chunks. Different document lengths and paragraph boundaries affect these counts. Chinese and Malay materials, and actual lecture layouts and topics, are the least supported parts of the scope.
+
+**Representation risk.** Selecting two English synthetic sources gives the prepared corpus no Chinese or Malay passages and few real layouts. Retrieval could produce fewer relevant excerpts for affected learners, and generation could withhold more often or make weaker claims. The project maintainer should add authorised, matched-language sources and evaluate per-language retrieval and evidence-view correctness in Topic 8 using EC01/EC02.
+
+**Timeliness risk.** The demo edition and undated FAQ retain their status through preparation. High ranking could put uncertain graduation material in a response, which could be repeated as current advice. The project maintainer should gate current-policy queries on verified dated authority. Topic 8 should check abstention and citation support on labelled unsupported and policy-sensitive cases under EC04/EC05.
+
+**Measurement risk.** Paragraph-based segmentation produces more S01 chunks. A ranking with more candidate passages from the PDF may overrepresent that source, and a generation stage might repeat it. The project maintainer should track distinct locations and reviewed topics alongside chunk share. Topic 8 should compare ranked source variety and correct citations against labelled queries. These are possible effects, with no measured user or generation outcomes in Topic 4.
+
+## 5. Privacy, Consent, Rights/Access, and Data Governance
+
+| Question | Evidence and status | Required action and owner |
+|---|---|---|
+| Source ownership, edition and provenance | Course-supplied classroom fixtures. S01 identifies a teaching team and demo edition. S02 has no recorded owner or date. Source hashes and paths are recorded. Exact rights holder for wider redistribution is N.V. | Project maintainer records source and approval details before changing access. |
+| Rights and access | Classroom practice is the recorded purpose. Wider sharing permission remains to be verified. | Keep the raw archive in authorised storage. Restrict derived evidence to private coursework and verify rights before broader distribution. |
+| Personal or sensitive data | The reviewed synthetic records contain no apparent participant or student identifiers. | For real uploads, restrict access, check data minimisation and exclude disallowed identifiers before indexing. |
+| Collection and consent | Consent is N/A for synthetic material without participants. | Confirm permission to process real learning materials and document voluntary participant consent if later evaluation collects participant data. |
+| Updates, retention and removal | Demo and undated versions remain visible. Current artefacts preserve previous lineage. | Maintainer records new hashes and editions, marks superseded records, and removes withdrawn input and derived index entries when permission ends. Keep coursework evidence only for its authorised retention period. |
+| External handling | This audit performs local extraction without a model API. | Maintainer keeps private uploads local under RAI1 and evaluates transfer and deletion separately under EC06. |
 
 ## 6. Mitigation Plan and Residual Risk
 
-| Issue | Evidence | Action | Owner / timing | Residual risk |
+| Issue | Evidence | Action | Owner and timing | Residual risk |
 |---|---|---|---|---|
-| English-only synthetic corpus | 2 sources, 7 chunks | Add authorised matched-language and varied-document fixtures before multilingual claims | Student, before language evaluation | Small sample may remain unrepresentative |
-| Undated FAQ | S02 version is undated | Keep N.V.; do not use as current policy | Student, before downstream policy use | Original date may remain unavailable |
-| Independent span recheck | Raw source bytes absent from Part B ZIP | Re-run against authorised raw archive if available | Student, before accuracy claim | Manifest is not a substitute for reinspection |
-| Chunk-count proxy | 5 vs 2 chunks | Pair counts with topic/source inspection | Student, during coverage work | Semantic coverage needs labelled review |
-| Redistribution rights | Rights beyond classroom use unverified | Verify before external publication | Student, before redistribution | Permission may remain N.V. |
+| English-only synthetic corpus | Two sources and seven chunks | Add authorised multilingual and varied-layout fixtures. | Project maintainer, before Topic 8 language evaluation | A small evaluation set may still underrepresent learners. |
+| Undated FAQ and demo policy content | Two S02 chunks flagged for an undated edition | Keep version visible and withhold policy advice without verified current evidence. | Project maintainer, before any policy use | The original FAQ date may remain unknown. |
+| Chunk-count proxy | Five PDF chunks and two FAQ chunks | Add labelled topic and location coverage checks. | Project maintainer, before interpreting retrieval coverage | Labels may omit emerging student topics. |
+| Private or unauthorised material | Only restricted classroom provenance is recorded | Check rights and permission before new use. Verify local handling and deletion. | Project maintainer, before bringing in real materials or changing distribution | Permissions can change. |
 
 ## 7. Impact on Topic 2 Requirements / Evaluation Criteria
 
-- **FR2 / EC01:** Missing or incorrect locators prevent students reaching supporting material. Current records pass the structural locator check; relevance is not measured here.
-- **RAI2 / EC04:** IDs, hashes and spans support provenance checks but do not prove factual entailment. FAQ authority remains N.V.
-- **FR6 / EC02 / RAI4:** English-only data cannot demonstrate equivalent Chinese and Malay support.
-- **FR7 / RAI3 / EC05:** Undated/non-authoritative content increases the need to abstain on current-policy questions.
-- **NFR3 / EC08:** Invalid-upload recovery is a separate application test and is not measured by this corpus audit.
-
-Topic 4 checks data readiness; it does not replace retrieval, correctness, usability, privacy or latency evaluation.
+- **FR2 / EC01:** Verified locators make source checking possible. The ≥90% top-three location hit target requires labelled retrieval tests.
+- **RAI2 / EC04:** Verified spans help check citations. The targets of 100% citation presence and ≥95% full claim support still require reviewing emitted outputs.
+- **FR6 / EC02 / RAI4:** The corpus is English only. It cannot test the ≥85% correctness or ≤20 percentage-point language-gap targets. Evidence-view and future multilingual generation are distinct evaluation stages. The current optional draft is English only.
+- **FR7 / RAI3 / EC05:** Demo and undated content motivate testing the ≥95% withholding and redirection target on unsupported questions.
+- **RAI1 / EC06:** Synthetic data and a local audit do not establish application compliance with the zero-transfer and zero-retention-failure targets.
 
 ## 8. Topic 4 Quality Gate Decision
 
-**GO WITH CONDITIONS — for local coursework pipeline development only.**
-
-1. Preserve source IDs, hashes, versions and page/section locators downstream.
-2. Treat S01/S02 as synthetic fixtures, not authoritative university guidance.
-3. Keep S02 currency and institutional correctness as N.V.; abstain on current-policy claims without an authoritative source.
-4. Do not claim multilingual coverage or fairness from this English-only two-source corpus.
-5. Verify rights before redistributing raw sources and re-check spans when authorised raw files are available.
-
-The corpus is structurally consistent enough for coursework development, but it is not evidence of real-world advising quality, multilingual quality or deployment readiness.
+**GO WITH CONDITIONS** for controlled coursework development with the reviewed pair `data/prepared_chunks_clean.jsonl` and `data/chunks_clean.pkl`. All seven records passed the structural and source-fidelity checks. The project maintainer retains provenance and the synthetic label, restricts access, keeps FAQ currency and institutional authority as N.V., and adds authorised broader evidence before evaluating that scope. Topic 8 coverage, retrieval, grounding, abstention and privacy evidence is required before making claims about those outcomes.

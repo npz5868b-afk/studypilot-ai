@@ -45,3 +45,6 @@ StudyPilot_AI_Lab1_Part*.zip
 # Topic 3 local source and execution workspaces
 /data/raw/
 /week3_project/
+
+# Topic 4 execution download
+/week4_quality_outputs.zip

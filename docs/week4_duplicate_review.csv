@@ -1,1 +1,1 @@
-normalized_text_sha256,duplicate_chunk_id,first_chunk_id,duplicate_source,first_source,preview
+normalized_sha256,chunk_id,source_id,source,page,section,disposition

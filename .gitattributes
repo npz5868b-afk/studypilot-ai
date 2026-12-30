@@ -9,3 +9,10 @@
 /data/pipeline_v1/documents/*.json text eol=lf
 /data/pipeline_v1/documents/*.jsonl text eol=lf
 /notebooks/week3_pipeline.ipynb text eol=lf
+
+# Keep Topic 4 checksummed artefacts stable across platforms.
+/data/prepared_chunks*.jsonl text eol=lf
+/data/chunks*.pkl -text
+/docs/week4_*.csv text eol=lf
+/docs/week4_*.json text eol=lf
+/notebooks/week4_quality.ipynb text eol=lf

@@ -1,4 +1,4 @@
-case_id,chunk_id,signal,evidence,interpretation,decision,reason
-MR-01,doc-6606dda1f8f8e794-0001,Synthetic classroom content,Explicit SAMPLE / SYNTHETIC DATA label,"Valid fixture; not authoritative UTM policy",Retain with scope limitation,Suitable for pipeline testing only
-MR-02,doc-11dfcca7f7a35a8c-0001,Undated source version,S02 inventory says Undated course pack copy,Timeliness and currency N.V.,Retain; mark N.V.,Do not use as current policy
-MR-03,doc-11dfcca7f7a35a8c-0002,Unverified institutional authority,Faculty office answer has no named office URL or citation,Text is traceable but correctness N.V.,Retain as synthetic fixture,Provenance is not factual entailment
+chunk_id,source_id,flags,classification,observed_evidence,action_and_reason
+doc-6606dda1f8f8e794-0001,S01,no_demo_heading,Valid exception,SAMPLE STUDENT HANDBOOK - SYNTHETIC DATA | 2026 Demo Edition,Retain the heading as fixture context. Label the corpus synthetic.
+doc-11dfcca7f7a35a8c-0001,S02,dated_edition; no_demo_heading,Uncertain,DEMO FAQ - synthetic content | Undated course pack copy,Retain for the synthetic trial only. Verify currency and authority before reuse for advice.
+doc-11dfcca7f7a35a8c-0002,S02,dated_edition,Uncertain,Q: Who can clarify graduation rules? | Undated course pack copy,Retain for the synthetic trial only. Verify currency and authority before reuse for advice.
