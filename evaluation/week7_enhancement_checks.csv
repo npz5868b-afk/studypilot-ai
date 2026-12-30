@@ -1,0 +1,11 @@
+case_id,expected,http_status,no_store,ranked_ids,source_locators,retrieval_status,draft_status,error,elapsed_ms,pass
+H01,Semantic paraphrase leads to exact section 1,200,True,S001,section 1,hybrid,,,837.488,True
+H02,Exact course code and deduplication preserve first correct location,200,True,S002,section 2,hybrid,,,652.733,True
+H03,Unrelated question returns no matching evidence,200,True,,,no_match,,,584.458,True
+H04,Unsupported upload is recoverable,422,True,,,,,unsupported,5.652,True
+H05,Permitted draft references an exact retrieved excerpt,200,True,S001,section 1,hybrid,draft,,4129.601,True
+H06,Privacy stop omits passages and personal marker,200,True,,,query_withheld,invalid_draft,,5.493,True
+H07,New upload returns only its own sources,200,True,S001,section 1,hybrid,,,610.293,True
+H08,Defensive fixture stays lexical and draft stops before generation,200,True,S001,section 1,document_requires_lexical,invalid_draft,,26.163,True
+H09,Unavailable embedder preserves lexical passages and safe draft fallback,200,True,S001,section 1,lexical_fallback,unavailable,,4197.389,True
+H10,A flagged passage outside the ranked list still stops the draft,200,True,S001,section 1,document_requires_lexical,invalid_draft,,6.55,True

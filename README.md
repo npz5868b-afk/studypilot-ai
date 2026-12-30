@@ -141,6 +141,14 @@ StudyPilot uses `qwen3:4b-instruct-2507-q4_K_M` with the promoted V1 prompt in b
 
 The [experiment runner](evaluation/week6_run.py) uses the same module as the app. Live runs write experiment outputs, so use a separate checkout or extracted Part C package. Install the main dependencies. Start Ollama with `OLLAMA_HOST=127.0.0.1:11493` and `OLLAMA_NO_CLOUD=1`, and pull the two exact tags in the [matched comparison](evaluation/week6_model_comparison.json). Run `python evaluation/week6_run.py head`, then repeat the command with `compare` and `finish`. Install Jupyter to replay the archived notebook and set `STUDYPILOT_WEEK6_NOTEBOOK_LIVE=1`, `STUDYPILOT_OLLAMA_PORT=11493` to include the optional live demonstration. All 45 regression tests passed with the application and Lab 4 dependencies installed.
 
+## Lab 7 hybrid retrieval
+
+On `topic7-v2`, the application combines the original TF-IDF search with the pinned local `qwen3-embedding:0.6b` model. It preserves the original passage locations and uses the same Topic 6 Qwen3 generator and draft checks. The evidence-view fallback uses lexical retrieval if the embedder is unavailable. Set `STUDYPILOT_RETRIEVAL=v1` to restore the original path.
+
+On the seven approved synthetic English chunks, the matched ten-item score improved from 9/10 to 10/10. On eight separate positive development queries, Hit@3 improved from 4/8 to 8/8. The added embedding step increased latency. These are controlled coursework results.
+
+[Step 0 audit](docs/week7_step0_audit.md) · [V2 report](docs/week7_v2_report.md) · [Architecture](docs/week7_architecture.md) · [Reproducibility](docs/week7_reproducibility.md) · [Executed notebook](notebooks/week7_ai_enhancement.ipynb) · [Retrieval evidence](evaluation/week7_retrieval_results.csv) · [Matched evaluation](evaluation/week7_v2_results.csv) · [Final audit](docs/week7_final_audit.md)
+
 ## Repository structure
 
 ```text

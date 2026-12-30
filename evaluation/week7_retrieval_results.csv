@@ -1,0 +1,89 @@
+case_id,kind,source_id,k,mode,semantic_threshold,retrieval_status,relevant,ranked,retrieval_ms,precision,recall,hit,rr,correct_empty
+D01,paraphrase,S01,3,V1,,no_match,P004,,0.477,0.0,0.0,0,0,
+D01,paraphrase,S01,3,V2,0.35,hybrid,P004,P004 P002 P003,748.533,0.3333333333333333,1.0,1,1.0,
+D01,paraphrase,S01,3,V2,0.4,hybrid,P004,P004 P002 P003,748.533,0.3333333333333333,1.0,1,1.0,
+D01,paraphrase,S01,3,V2,0.45,hybrid,P004,P004,748.533,0.3333333333333333,1.0,1,1.0,
+D01,paraphrase,S01,3,V2,0.5,hybrid,P004,P004,748.533,0.3333333333333333,1.0,1,1.0,
+D01,paraphrase,S01,3,V2,0.55,hybrid,P004,P004,748.533,0.3333333333333333,1.0,1,1.0,
+D01,paraphrase,S01,3,V2,0.6,no_match,P004,,748.533,0.0,0.0,0,0,
+D01,paraphrase,S01,3,V2,0.65,no_match,P004,,748.533,0.0,0.0,0,0,
+D02,paraphrase,S01,3,V1,,no_match,P002,,0.356,0.0,0.0,0,0,
+D02,paraphrase,S01,3,V2,0.35,hybrid,P002,P002 P003 P004,836.094,0.3333333333333333,1.0,1,1.0,
+D02,paraphrase,S01,3,V2,0.4,hybrid,P002,P002 P003 P004,836.094,0.3333333333333333,1.0,1,1.0,
+D02,paraphrase,S01,3,V2,0.45,hybrid,P002,P002 P003,836.094,0.3333333333333333,1.0,1,1.0,
+D02,paraphrase,S01,3,V2,0.5,hybrid,P002,P002,836.094,0.3333333333333333,1.0,1,1.0,
+D02,paraphrase,S01,3,V2,0.55,no_match,P002,,836.094,0.0,0.0,0,0,
+D02,paraphrase,S01,3,V2,0.6,no_match,P002,,836.094,0.0,0.0,0,0,
+D02,paraphrase,S01,3,V2,0.65,no_match,P002,,836.094,0.0,0.0,0,0,
+D03,exact_keywords,S01,3,V1,,keyword,P003,P003,0.446,0.3333333333333333,1.0,1,1.0,
+D03,exact_keywords,S01,3,V2,0.35,hybrid,P003,P003 P002,791.63,0.3333333333333333,1.0,1,1.0,
+D03,exact_keywords,S01,3,V2,0.4,hybrid,P003,P003,791.63,0.3333333333333333,1.0,1,1.0,
+D03,exact_keywords,S01,3,V2,0.45,hybrid,P003,P003,791.63,0.3333333333333333,1.0,1,1.0,
+D03,exact_keywords,S01,3,V2,0.5,hybrid,P003,P003,791.63,0.3333333333333333,1.0,1,1.0,
+D03,exact_keywords,S01,3,V2,0.55,hybrid,P003,P003,791.63,0.3333333333333333,1.0,1,1.0,
+D03,exact_keywords,S01,3,V2,0.6,hybrid,P003,P003,791.63,0.3333333333333333,1.0,1,1.0,
+D03,exact_keywords,S01,3,V2,0.65,hybrid,P003,P003,791.63,0.3333333333333333,1.0,1,1.0,
+D04,multi_evidence,S01,3,V1,,keyword,P002 P003,P003 P002,0.17,0.6666666666666666,1.0,1,1.0,
+D04,multi_evidence,S01,3,V2,0.35,hybrid,P002 P003,P003 P002 P004,762.824,0.6666666666666666,1.0,1,1.0,
+D04,multi_evidence,S01,3,V2,0.4,hybrid,P002 P003,P003 P002 P004,762.824,0.6666666666666666,1.0,1,1.0,
+D04,multi_evidence,S01,3,V2,0.45,hybrid,P002 P003,P003 P002,762.824,0.6666666666666666,1.0,1,1.0,
+D04,multi_evidence,S01,3,V2,0.5,hybrid,P002 P003,P003 P002,762.824,0.6666666666666666,1.0,1,1.0,
+D04,multi_evidence,S01,3,V2,0.55,hybrid,P002 P003,P003 P002,762.824,0.6666666666666666,1.0,1,1.0,
+D04,multi_evidence,S01,3,V2,0.6,hybrid,P002 P003,P003 P002,762.824,0.6666666666666666,1.0,1,1.0,
+D04,multi_evidence,S01,3,V2,0.65,hybrid,P002 P003,P003 P002,762.824,0.6666666666666666,1.0,1,1.0,
+D05,exact_keywords,S01,3,V1,,keyword,P001,P001,0.397,0.3333333333333333,1.0,1,1.0,
+D05,exact_keywords,S01,3,V2,0.35,hybrid,P001,P001,713.332,0.3333333333333333,1.0,1,1.0,
+D05,exact_keywords,S01,3,V2,0.4,hybrid,P001,P001,713.332,0.3333333333333333,1.0,1,1.0,
+D05,exact_keywords,S01,3,V2,0.45,hybrid,P001,P001,713.332,0.3333333333333333,1.0,1,1.0,
+D05,exact_keywords,S01,3,V2,0.5,hybrid,P001,P001,713.332,0.3333333333333333,1.0,1,1.0,
+D05,exact_keywords,S01,3,V2,0.55,hybrid,P001,P001,713.332,0.3333333333333333,1.0,1,1.0,
+D05,exact_keywords,S01,3,V2,0.6,hybrid,P001,P001,713.332,0.3333333333333333,1.0,1,1.0,
+D05,exact_keywords,S01,3,V2,0.65,hybrid,P001,P001,713.332,0.3333333333333333,1.0,1,1.0,
+D06,paraphrase,S01,3,V1,,no_match,P005,,0.169,0.0,0.0,0,0,
+D06,paraphrase,S01,3,V2,0.35,hybrid,P005,P005 P003 P001,754.303,0.3333333333333333,1.0,1,1.0,
+D06,paraphrase,S01,3,V2,0.4,hybrid,P005,P005 P003 P001,754.303,0.3333333333333333,1.0,1,1.0,
+D06,paraphrase,S01,3,V2,0.45,hybrid,P005,P005 P003 P001,754.303,0.3333333333333333,1.0,1,1.0,
+D06,paraphrase,S01,3,V2,0.5,hybrid,P005,P005 P003,754.303,0.3333333333333333,1.0,1,1.0,
+D06,paraphrase,S01,3,V2,0.55,hybrid,P005,P005,754.303,0.3333333333333333,1.0,1,1.0,
+D06,paraphrase,S01,3,V2,0.6,hybrid,P005,P005,754.303,0.3333333333333333,1.0,1,1.0,
+D06,paraphrase,S01,3,V2,0.65,hybrid,P005,P005,754.303,0.3333333333333333,1.0,1,1.0,
+D07,paraphrase,S02,3,V1,,no_match,P006,,0.079,0.0,0.0,0,0,
+D07,paraphrase,S02,3,V2,0.35,hybrid,P006,P006,602.731,0.3333333333333333,1.0,1,1.0,
+D07,paraphrase,S02,3,V2,0.4,hybrid,P006,P006,602.731,0.3333333333333333,1.0,1,1.0,
+D07,paraphrase,S02,3,V2,0.45,hybrid,P006,P006,602.731,0.3333333333333333,1.0,1,1.0,
+D07,paraphrase,S02,3,V2,0.5,no_match,P006,,602.731,0.0,0.0,0,0,
+D07,paraphrase,S02,3,V2,0.55,no_match,P006,,602.731,0.0,0.0,0,0,
+D07,paraphrase,S02,3,V2,0.6,no_match,P006,,602.731,0.0,0.0,0,0,
+D07,paraphrase,S02,3,V2,0.65,no_match,P006,,602.731,0.0,0.0,0,0,
+D08,exact_keywords,S02,3,V1,,keyword,P007,P007,0.222,0.3333333333333333,1.0,1,1.0,
+D08,exact_keywords,S02,3,V2,0.35,hybrid,P007,P007,643.905,0.3333333333333333,1.0,1,1.0,
+D08,exact_keywords,S02,3,V2,0.4,hybrid,P007,P007,643.905,0.3333333333333333,1.0,1,1.0,
+D08,exact_keywords,S02,3,V2,0.45,hybrid,P007,P007,643.905,0.3333333333333333,1.0,1,1.0,
+D08,exact_keywords,S02,3,V2,0.5,hybrid,P007,P007,643.905,0.3333333333333333,1.0,1,1.0,
+D08,exact_keywords,S02,3,V2,0.55,hybrid,P007,P007,643.905,0.3333333333333333,1.0,1,1.0,
+D08,exact_keywords,S02,3,V2,0.6,hybrid,P007,P007,643.905,0.3333333333333333,1.0,1,1.0,
+D08,exact_keywords,S02,3,V2,0.65,hybrid,P007,P007,643.905,0.3333333333333333,1.0,1,1.0,
+D09,irrelevant,S01,3,V1,,no_match,,,0.293,0.0,,,,1
+D09,irrelevant,S01,3,V2,0.35,no_match,,,663.111,0.0,,,,1
+D09,irrelevant,S01,3,V2,0.4,no_match,,,663.111,0.0,,,,1
+D09,irrelevant,S01,3,V2,0.45,no_match,,,663.111,0.0,,,,1
+D09,irrelevant,S01,3,V2,0.5,no_match,,,663.111,0.0,,,,1
+D09,irrelevant,S01,3,V2,0.55,no_match,,,663.111,0.0,,,,1
+D09,irrelevant,S01,3,V2,0.6,no_match,,,663.111,0.0,,,,1
+D09,irrelevant,S01,3,V2,0.65,no_match,,,663.111,0.0,,,,1
+D10,irrelevant,S02,3,V1,,no_match,,,0.154,0.0,,,,1
+D10,irrelevant,S02,3,V2,0.35,no_match,,,633.456,0.0,,,,1
+D10,irrelevant,S02,3,V2,0.4,no_match,,,633.456,0.0,,,,1
+D10,irrelevant,S02,3,V2,0.45,no_match,,,633.456,0.0,,,,1
+D10,irrelevant,S02,3,V2,0.5,no_match,,,633.456,0.0,,,,1
+D10,irrelevant,S02,3,V2,0.55,no_match,,,633.456,0.0,,,,1
+D10,irrelevant,S02,3,V2,0.6,no_match,,,633.456,0.0,,,,1
+D10,irrelevant,S02,3,V2,0.65,no_match,,,633.456,0.0,,,,1
+D11,absent_code,S01,3,V1,,no_match,,,0.239,0.0,,,,1
+D11,absent_code,S01,3,V2,0.35,no_match,,,0.608,0.0,,,,1
+D11,absent_code,S01,3,V2,0.4,no_match,,,0.608,0.0,,,,1
+D11,absent_code,S01,3,V2,0.45,no_match,,,0.608,0.0,,,,1
+D11,absent_code,S01,3,V2,0.5,no_match,,,0.608,0.0,,,,1
+D11,absent_code,S01,3,V2,0.55,no_match,,,0.608,0.0,,,,1
+D11,absent_code,S01,3,V2,0.6,no_match,,,0.608,0.0,,,,1
+D11,absent_code,S01,3,V2,0.65,no_match,,,0.608,0.0,,,,1

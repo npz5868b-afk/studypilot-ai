@@ -13,6 +13,7 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 from src.ai_service import study_draft
 from src.study import LANGUAGES, MAX_UPLOAD_BYTES, StudyError, extract, make_quiz, study
+from src.week7_retrieval import retrieve
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -101,15 +102,19 @@ def study_payload(body):
         except (ValueError, binascii.Error) as exc:
             raise StudyError("bad_request") from exc
     passages = extract(name, raw)
-    selected = study(topic, passages)
+    enhanced = retrieve(topic, passages) if topic and os.getenv("STUDYPILOT_RETRIEVAL", "v2") == "v2" else None
+    selected = enhanced.passages if enhanced is not None else study(topic, passages)
     result = {
         "filename": passages[0].source,
         "total": len(passages),
         "passages": [asdict(passage) for passage in selected],
         "quiz": [asdict(card) for card in make_quiz(selected)],
     }
+    if enhanced is not None:
+        result["retrieval"] = {"version": "2.0.0", "status": enhanced.status}
     if generate:
-        result["draft"] = study_draft(topic, selected) if language == "en" else {"status": "english_only"}
+        context = enhanced.draft_context if enhanced is not None else selected
+        result["draft"] = study_draft(topic, context) if language == "en" else {"status": "english_only"}
     return result
 
 

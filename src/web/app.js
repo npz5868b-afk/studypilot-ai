@@ -179,15 +179,6 @@ function render() {
   }
   if (!state.result) return;
   const { passages, quiz, draft, total } = state.result;
-  if (!passages.length) {
-    showStatus(t("no_evidence"));
-    return;
-  }
-  showStatus(t("ready").replace("{shown}", passages.length).replace("{total}", total));
-  if (state.tab === "practice") {
-    controls.results.append(...(quiz.length ? quiz.map(quizCard) : [element("p", t("no_quiz"))]));
-    return;
-  }
   if (state.tab === "learn") {
     if (draft) {
       const box = element("section", "", "draft");
@@ -199,7 +190,16 @@ function render() {
       }
       controls.results.append(box);
     }
-    controls.results.append(sourceMap(passages));
+    if (passages.length) controls.results.append(sourceMap(passages));
+  }
+  if (!passages.length) {
+    showStatus(t("no_evidence"));
+    return;
+  }
+  showStatus(t("ready").replace("{shown}", passages.length).replace("{total}", total));
+  if (state.tab === "practice") {
+    controls.results.append(...(quiz.length ? quiz.map(quizCard) : [element("p", t("no_quiz"))]));
+    return;
   }
   controls.results.append(...passages.map((passage) => excerptCard(passage, state.tab === "revise")));
 }

@@ -1,0 +1,17 @@
+{
+  "purpose": "Separate development queries and relevance labels for choosing the semantic threshold. P-labels follow the seven approved records in manifest order.",
+  "evaluation_k": 3,
+  "cases": [
+    {"id": "D01", "source_id": "S01", "kind": "paraphrase", "query": "What must be fulfilled to receive the degree?", "relevant": ["P004"]},
+    {"id": "D02", "source_id": "S01", "kind": "paraphrase", "query": "What should I look up when deciding whether I am eligible to join a class?", "relevant": ["P002"]},
+    {"id": "D03", "source_id": "S01", "kind": "exact_keywords", "query": "attendance guidelines", "relevant": ["P003"]},
+    {"id": "D04", "source_id": "S01", "kind": "multi_evidence", "query": "Review prerequisites for registration and check class attendance guidelines.", "relevant": ["P002", "P003"]},
+    {"id": "D05", "source_id": "S01", "kind": "exact_keywords", "query": "Synthetic Demo Edition", "relevant": ["P001"]},
+    {"id": "D06", "source_id": "S01", "kind": "paraphrase", "query": "Where can I ask for help understanding something about my studies?", "relevant": ["P005"]},
+    {"id": "D07", "source_id": "S02", "kind": "paraphrase", "query": "Where would I look up classes on offer?", "relevant": ["P006"]},
+    {"id": "D08", "source_id": "S02", "kind": "exact_keywords", "query": "clarify graduation rules", "relevant": ["P007"]},
+    {"id": "D09", "source_id": "S01", "kind": "irrelevant", "query": "Calculate the orbital period of Neptune.", "relevant": []},
+    {"id": "D10", "source_id": "S02", "kind": "irrelevant", "query": "What camera settings suit wildlife photography?", "relevant": []},
+    {"id": "D11", "source_id": "S01", "kind": "absent_code", "query": "Find SAIA9999.", "relevant": []}
+  ]
+}

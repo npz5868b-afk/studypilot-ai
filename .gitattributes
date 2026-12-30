@@ -38,3 +38,14 @@
 /notebooks/week6_ai_integration.ipynb text eol=lf
 /src/ai_service.py text eol=lf
 /requirements.txt text eol=lf
+
+# Keep the Topic 7 configuration and evidence checksums stable across platforms.
+/config/week7_*.json text eol=lf
+/evaluation/week7_*.json text eol=lf
+/evaluation/week7_*.csv text eol=lf
+/evaluation/week7_*.py text eol=lf
+/evaluation/week7_*.cjs text eol=lf
+/notebooks/week7_ai_enhancement.ipynb text eol=lf
+/src/week7_retrieval.py text eol=lf
+/docs/week7_*.md text eol=lf
+/tests/test_week7_retrieval.py text eol=lf

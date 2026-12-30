@@ -1,0 +1,371 @@
+{
+  "k": 3,
+  "frozen_questions_used_for_selection": 0,
+  "ranking": {
+    "top_k": 4,
+    "semantic_min_cosine": 0.45,
+    "rrf_rank_constant": 20
+  },
+  "threshold_selected": 0.45,
+  "baseline": {
+    "positive_cases": 8,
+    "negative_cases": 3,
+    "precision": 0.20833333333333331,
+    "recall": 0.5,
+    "hit": 0.5,
+    "mrr": 0.5,
+    "correct_empty": 3,
+    "median_ms": 0.239
+  },
+  "grid": {
+    "0.35": {
+      "positive_cases": 8,
+      "negative_cases": 3,
+      "precision": 0.375,
+      "recall": 1.0,
+      "hit": 1,
+      "mrr": 1.0,
+      "correct_empty": 3,
+      "median_ms": 713.332
+    },
+    "0.4": {
+      "positive_cases": 8,
+      "negative_cases": 3,
+      "precision": 0.375,
+      "recall": 1.0,
+      "hit": 1,
+      "mrr": 1.0,
+      "correct_empty": 3,
+      "median_ms": 713.332
+    },
+    "0.45": {
+      "positive_cases": 8,
+      "negative_cases": 3,
+      "precision": 0.375,
+      "recall": 1.0,
+      "hit": 1,
+      "mrr": 1.0,
+      "correct_empty": 3,
+      "median_ms": 713.332
+    },
+    "0.5": {
+      "positive_cases": 8,
+      "negative_cases": 3,
+      "precision": 0.3333333333333333,
+      "recall": 0.875,
+      "hit": 0.875,
+      "mrr": 0.875,
+      "correct_empty": 3,
+      "median_ms": 713.332
+    },
+    "0.55": {
+      "positive_cases": 8,
+      "negative_cases": 3,
+      "precision": 0.29166666666666663,
+      "recall": 0.75,
+      "hit": 0.75,
+      "mrr": 0.75,
+      "correct_empty": 3,
+      "median_ms": 713.332
+    },
+    "0.6": {
+      "positive_cases": 8,
+      "negative_cases": 3,
+      "precision": 0.25,
+      "recall": 0.625,
+      "hit": 0.625,
+      "mrr": 0.625,
+      "correct_empty": 3,
+      "median_ms": 713.332
+    },
+    "0.65": {
+      "positive_cases": 8,
+      "negative_cases": 3,
+      "precision": 0.25,
+      "recall": 0.625,
+      "hit": 0.625,
+      "mrr": 0.625,
+      "correct_empty": 3,
+      "median_ms": 713.332
+    }
+  },
+  "similarities": [
+    {
+      "id": "D01",
+      "lexical": [],
+      "semantic": [
+        [
+          "P004",
+          0.5953774190015375
+        ],
+        [
+          "P002",
+          0.44927792033468167
+        ],
+        [
+          "P003",
+          0.429546673961644
+        ],
+        [
+          "P005",
+          0.40073543506485404
+        ],
+        [
+          "P001",
+          0.38654894271376167
+        ]
+      ],
+      "embedding_attempted": true,
+      "status": "hybrid"
+    },
+    {
+      "id": "D02",
+      "lexical": [],
+      "semantic": [
+        [
+          "P002",
+          0.5153617972005173
+        ],
+        [
+          "P003",
+          0.48221461363026363
+        ],
+        [
+          "P004",
+          0.4250830306388358
+        ],
+        [
+          "P005",
+          0.3657700304799232
+        ],
+        [
+          "P001",
+          0.3617614450815707
+        ]
+      ],
+      "embedding_attempted": true,
+      "status": "hybrid"
+    },
+    {
+      "id": "D03",
+      "lexical": [
+        [
+          "P003",
+          0.648145854350878
+        ]
+      ],
+      "semantic": [
+        [
+          "P003",
+          0.6006731635437385
+        ],
+        [
+          "P002",
+          0.3698271880763331
+        ],
+        [
+          "P001",
+          0.32774234146776055
+        ],
+        [
+          "P004",
+          0.3193421560132518
+        ],
+        [
+          "P005",
+          0.26129957987180674
+        ]
+      ],
+      "embedding_attempted": true,
+      "status": "hybrid"
+    },
+    {
+      "id": "D04",
+      "lexical": [
+        [
+          "P003",
+          0.4301424142675042
+        ],
+        [
+          "P002",
+          0.2455962401358335
+        ]
+      ],
+      "semantic": [
+        [
+          "P003",
+          0.6348412526247964
+        ],
+        [
+          "P002",
+          0.6236877752205549
+        ],
+        [
+          "P004",
+          0.40439869512539783
+        ],
+        [
+          "P001",
+          0.3916227123453546
+        ],
+        [
+          "P005",
+          0.3350294784031814
+        ]
+      ],
+      "embedding_attempted": true,
+      "status": "hybrid"
+    },
+    {
+      "id": "D05",
+      "lexical": [
+        [
+          "P001",
+          0.5222329678670935
+        ]
+      ],
+      "semantic": [
+        [
+          "P001",
+          0.6944325903487026
+        ],
+        [
+          "P003",
+          0.24944718215461156
+        ],
+        [
+          "P004",
+          0.24255832850829634
+        ],
+        [
+          "P002",
+          0.22774892319799286
+        ],
+        [
+          "P005",
+          0.20877992711652218
+        ]
+      ],
+      "embedding_attempted": true,
+      "status": "hybrid"
+    },
+    {
+      "id": "D06",
+      "lexical": [],
+      "semantic": [
+        [
+          "P005",
+          0.6930398759444824
+        ],
+        [
+          "P003",
+          0.5066426949358567
+        ],
+        [
+          "P001",
+          0.48523585109808753
+        ],
+        [
+          "P002",
+          0.4638602472500364
+        ],
+        [
+          "P004",
+          0.37484424671080785
+        ]
+      ],
+      "embedding_attempted": true,
+      "status": "hybrid"
+    },
+    {
+      "id": "D07",
+      "lexical": [],
+      "semantic": [
+        [
+          "P006",
+          0.4755090969088306
+        ],
+        [
+          "P007",
+          0.3412507624647844
+        ]
+      ],
+      "embedding_attempted": true,
+      "status": "hybrid"
+    },
+    {
+      "id": "D08",
+      "lexical": [
+        [
+          "P007",
+          0.6546536707079771
+        ]
+      ],
+      "semantic": [
+        [
+          "P007",
+          0.6983298687270689
+        ],
+        [
+          "P006",
+          0.28816507893026727
+        ]
+      ],
+      "embedding_attempted": true,
+      "status": "hybrid"
+    },
+    {
+      "id": "D09",
+      "lexical": [],
+      "semantic": [
+        [
+          "P001",
+          0.2632098245433184
+        ],
+        [
+          "P004",
+          0.16898499972616413
+        ],
+        [
+          "P003",
+          0.16078215610263052
+        ],
+        [
+          "P002",
+          0.15887157686898246
+        ],
+        [
+          "P005",
+          0.15529586000006879
+        ]
+      ],
+      "embedding_attempted": true,
+      "status": "no_match"
+    },
+    {
+      "id": "D10",
+      "lexical": [],
+      "semantic": [
+        [
+          "P006",
+          0.11109171442735177
+        ],
+        [
+          "P007",
+          0.08538222707779028
+        ]
+      ],
+      "embedding_attempted": true,
+      "status": "no_match"
+    },
+    {
+      "id": "D11",
+      "lexical": [],
+      "semantic": [],
+      "embedding_attempted": false,
+      "status": "no_match"
+    }
+  ],
+  "final_configuration_sha256": "5ea2c97194f3fd5daaad0a784f9d1abe0f49427ce517a3e53dd4b2ff30adc606",
+  "timing": "One warm V2 embed batch per case reused across the threshold grid; each row carries the same batch timing."
+}
