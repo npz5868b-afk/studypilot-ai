@@ -66,6 +66,15 @@
       "flagged": 0
     },
     {
+      "rule": "chunk_length",
+      "dimension": "Consistency",
+      "severity": "error",
+      "condition": "Diagnostic is True",
+      "rationale": "Prepared chunks cannot exceed the Topic 3 limit of 128 characters.",
+      "evaluated": 7,
+      "flagged": 0
+    },
+    {
       "rule": "valid_encoding",
       "dimension": "Accuracy",
       "severity": "error",
@@ -97,7 +106,7 @@
       "dimension": "Consistency",
       "severity": "warning",
       "condition": "Diagnostic is True",
-      "rationale": "Unexpected spacing merits inspection for extraction noise.",
+      "rationale": "Unexpected internal spacing merits inspection for extraction noise. Window edge whitespace is allowed.",
       "evaluated": 7,
       "flagged": 0
     },
@@ -120,6 +129,18 @@
       "flagged": 2
     }
   ],
+  "required_missing_counts": {
+    "text": 0,
+    "chunk_id": 0,
+    "char_end": 0,
+    "char_start": 0,
+    "document_id": 0,
+    "processing": 0,
+    "source": 0,
+    "source_id": 0,
+    "source_sha256": 0,
+    "applicable_locator": 0
+  },
   "raw_profiles": [
     {
       "source_id": "S01",

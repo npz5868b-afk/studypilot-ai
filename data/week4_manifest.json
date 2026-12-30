@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "purpose": "Separate bounded-page comparison. Topic 7 uses the reviewed Topic 3 pair.",
+  "configuration": {
+    "normalization": "NFC",
+    "chunking": "paragraph-aware",
+    "max_characters": 128,
+    "overlap_characters": 24,
+    "offsets": "Zero-based half-open within normalized page/section",
+    "near_duplicate": {
+      "tokenization": "Case-folded Unicode word trigrams",
+      "minimum_shared_trigrams": 3,
+      "jaccard_threshold": 0.8
+    }
+  },
+  "baseline": {
+    "sources": 2,
+    "chunks": 7,
+    "locations": 3,
+    "source_counts": {
+      "S01": 5,
+      "S02": 2
+    },
+    "language_counts": {
+      "English": 7
+    },
+    "raw_spans_verified": 7,
+    "exact_duplicate_rows": 0,
+    "eligible_near_pairs": 21,
+    "near_candidates": 0
+  },
+  "expanded": {
+    "sources": 4,
+    "chunks": 76,
+    "locations": 5,
+    "source_counts": {
+      "P01": 33,
+      "P02": 36,
+      "S01": 5,
+      "S02": 2
+    },
+    "language_counts": {
+      "English": 76
+    },
+    "raw_spans_verified": 76,
+    "exact_duplicate_rows": 0,
+    "eligible_near_pairs": 2850,
+    "near_candidates": 0,
+    "required_missing_counts": {
+      "text": 0,
+      "chunk_id": 0,
+      "char_end": 0,
+      "char_start": 0,
+      "document_id": 0,
+      "processing": 0,
+      "source": 0,
+      "source_id": 0,
+      "source_sha256": 0,
+      "applicable_locator": 0
+    },
+    "hard_failures": 0,
+    "review_events": 4,
+    "manual_extraction_defects": 1,
+    "rules": [
+      {
+        "rule": "nonempty_text",
+        "dimension": "Completeness",
+        "severity": "error",
+        "condition": "Diagnostic is True",
+        "rationale": "A retrievable record needs nonblank text.",
+        "evaluated": 76,
+        "flagged": 0
+      },
+      {
+        "rule": "complete_metadata",
+        "dimension": "Completeness",
+        "severity": "error",
+        "condition": "Diagnostic is True",
+        "rationale": "All required metadata keys and a chunk ID must exist.",
+        "evaluated": 76,
+        "flagged": 0
+      },
+      {
+        "rule": "source_link",
+        "dimension": "Accuracy",
+        "severity": "error",
+        "condition": "Diagnostic is True",
+        "rationale": "ID, path, document ID, method and source digest must agree with lineage.",
+        "evaluated": 76,
+        "flagged": 0
+      },
+      {
+        "rule": "valid_locator",
+        "dimension": "Consistency",
+        "severity": "error",
+        "condition": "Diagnostic is True",
+        "rationale": "PDF rows need a positive page only and TXT rows a positive section only.",
+        "evaluated": 76,
+        "flagged": 0
+      },
+      {
+        "rule": "valid_span",
+        "dimension": "Accuracy",
+        "severity": "error",
+        "condition": "Diagnostic is True",
+        "rationale": "Offsets must be nonnegative and match the length of the prepared text.",
+        "evaluated": 76,
+        "flagged": 0
+      },
+      {
+        "rule": "chunk_length",
+        "dimension": "Consistency",
+        "severity": "error",
+        "condition": "Diagnostic is True",
+        "rationale": "Prepared chunks cannot exceed the Topic 3 limit of 128 characters.",
+        "evaluated": 76,
+        "flagged": 0
+      },
+      {
+        "rule": "valid_encoding",
+        "dimension": "Accuracy",
+        "severity": "error",
+        "condition": "Diagnostic is True",
+        "rationale": "The text must be NFC and free of replacement and control characters, except line feeds and tabs.",
+        "evaluated": 76,
+        "flagged": 0
+      },
+      {
+        "rule": "unique_id",
+        "dimension": "Uniqueness",
+        "severity": "error",
+        "condition": "Diagnostic is True",
+        "rationale": "Chunk IDs must identify just one record.",
+        "evaluated": 76,
+        "flagged": 0
+      },
+      {
+        "rule": "raw_span_agrees",
+        "dimension": "Accuracy",
+        "severity": "error",
+        "condition": "Diagnostic is True",
+        "rationale": "The text must agree exactly with the re-extracted normalized source span when the archive is available.",
+        "evaluated": 76,
+        "flagged": 0
+      },
+      {
+        "rule": "regular_whitespace",
+        "dimension": "Consistency",
+        "severity": "warning",
+        "condition": "Diagnostic is True",
+        "rationale": "Unexpected internal spacing merits inspection for extraction noise. Window edge whitespace is allowed.",
+        "evaluated": 76,
+        "flagged": 0
+      },
+      {
+        "rule": "no_demo_heading",
+        "dimension": "Accuracy",
+        "severity": "manual review",
+        "condition": "Diagnostic is True",
+        "rationale": "A synthetic heading can be legitimate but should be distinguished from study content.",
+        "evaluated": 76,
+        "flagged": 2
+      },
+      {
+        "rule": "dated_edition",
+        "dimension": "Timeliness",
+        "severity": "manual review",
+        "condition": "Diagnostic is True",
+        "rationale": "An undated source needs a decision about currency and permitted use.",
+        "evaluated": 76,
+        "flagged": 2
+      }
+    ]
+  },
+  "sources": {
+    "S01": {
+      "access_rights": "Course-supplied synthetic classroom material. The raw sources remain in authorised local storage.",
+      "chunk_ids": [
+        "doc-6606dda1f8f8e794-0001",
+        "doc-6606dda1f8f8e794-0002",
+        "doc-6606dda1f8f8e794-0003",
+        "doc-6606dda1f8f8e794-0004",
+        "doc-6606dda1f8f8e794-0005"
+      ],
+      "document_id": "doc-6606dda1f8f8e794",
+      "processing_note": "NFC and whitespace normalization, location-aware paragraph chunking",
+      "source_filename": "topic3_dummy_datasets/01_documents/student_handbook_demo.pdf",
+      "source_id": "S01",
+      "source_origin": "SAIA3113 Topic 3 Dummy Dataset Pack, 01_documents",
+      "source_sha256": "3dc6270e4a2d072afe07502c27c0bb71a2305bf2e020f01cc86fe96d7950ec5e",
+      "source_size_bytes": 1705,
+      "source_version": "2026 Demo Edition"
+    },
+    "S02": {
+      "access_rights": "Course-supplied synthetic classroom material. The raw sources remain in authorised local storage.",
+      "chunk_ids": [
+        "doc-11dfcca7f7a35a8c-0001",
+        "doc-11dfcca7f7a35a8c-0002"
+      ],
+      "document_id": "doc-11dfcca7f7a35a8c",
+      "processing_note": "NFC and whitespace normalization, location-aware paragraph chunking",
+      "source_filename": "topic3_dummy_datasets/01_documents/faq_demo.txt",
+      "source_id": "S02",
+      "source_origin": "SAIA3113 Topic 3 Dummy Dataset Pack, 01_documents",
+      "source_sha256": "05461ed704d8c8cf8b7a609e2b4b4e7cb800a7fe16a68fe5805546a7b3e2f43f",
+      "source_size_bytes": 171,
+      "source_version": "Undated course pack copy"
+    },
+    "P01": {
+      "source_filename": "data/ies_organizing_instruction.pdf",
+      "source_sha256": "5e6a7602f80c3856875e5461aab1b1d20404dcf8dd761d34b9cd8698b9196154",
+      "source_version": "2007, NCER 2007-2004",
+      "page": 15,
+      "printed_page": 4,
+      "topic": "Study strategies and learning design",
+      "publisher_url": "https://ies.ed.gov/ncee/wwc/practiceguide/1",
+      "source_id": "P01",
+      "document_id": "doc-5e6a7602f80c3856",
+      "source_size_bytes": 1018713,
+      "pdf_pages": 63,
+      "language": "English",
+      "access_rights": "Publisher-stated public-domain report, notice on PDF page 3.",
+      "extracted_characters": 3505,
+      "normalized_characters": 3397,
+      "chunk_ids": [
+        "doc-5e6a7602f80c3856-0001",
+        "doc-5e6a7602f80c3856-0002",
+        "doc-5e6a7602f80c3856-0003",
+        "doc-5e6a7602f80c3856-0004",
+        "doc-5e6a7602f80c3856-0005",
+        "doc-5e6a7602f80c3856-0006",
+        "doc-5e6a7602f80c3856-0007",
+        "doc-5e6a7602f80c3856-0008",
+        "doc-5e6a7602f80c3856-0009",
+        "doc-5e6a7602f80c3856-0010",
+        "doc-5e6a7602f80c3856-0011",
+        "doc-5e6a7602f80c3856-0012",
+        "doc-5e6a7602f80c3856-0013",
+        "doc-5e6a7602f80c3856-0014",
+        "doc-5e6a7602f80c3856-0015",
+        "doc-5e6a7602f80c3856-0016",
+        "doc-5e6a7602f80c3856-0017",
+        "doc-5e6a7602f80c3856-0018",
+        "doc-5e6a7602f80c3856-0019",
+        "doc-5e6a7602f80c3856-0020",
+        "doc-5e6a7602f80c3856-0021",
+        "doc-5e6a7602f80c3856-0022",
+        "doc-5e6a7602f80c3856-0023",
+        "doc-5e6a7602f80c3856-0024",
+        "doc-5e6a7602f80c3856-0025",
+        "doc-5e6a7602f80c3856-0026",
+        "doc-5e6a7602f80c3856-0027",
+        "doc-5e6a7602f80c3856-0028",
+        "doc-5e6a7602f80c3856-0029",
+        "doc-5e6a7602f80c3856-0030",
+        "doc-5e6a7602f80c3856-0031",
+        "doc-5e6a7602f80c3856-0032",
+        "doc-5e6a7602f80c3856-0033"
+      ],
+      "ends_inside_word": 19
+    },
+    "P02": {
+      "source_filename": "data/ies_postsecondary_learning.pdf",
+      "source_sha256": "badee840f4d91ef135b67d3c692b29cb3bd66f7a440afd88c4e8453626765427",
+      "source_version": "2019, WWC 20090001",
+      "page": 43,
+      "printed_page": 38,
+      "topic": "Technology-supported feedback",
+      "publisher_url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/25",
+      "source_id": "P02",
+      "document_id": "doc-badee840f4d91ef1",
+      "source_size_bytes": 3821931,
+      "pdf_pages": 109,
+      "language": "English",
+      "access_rights": "Publisher-stated public-domain report, notice on PDF page 3.",
+      "extracted_characters": 3744,
+      "normalized_characters": 3665,
+      "chunk_ids": [
+        "doc-badee840f4d91ef1-0001",
+        "doc-badee840f4d91ef1-0002",
+        "doc-badee840f4d91ef1-0003",
+        "doc-badee840f4d91ef1-0004",
+        "doc-badee840f4d91ef1-0005",
+        "doc-badee840f4d91ef1-0006",
+        "doc-badee840f4d91ef1-0007",
+        "doc-badee840f4d91ef1-0008",
+        "doc-badee840f4d91ef1-0009",
+        "doc-badee840f4d91ef1-0010",
+        "doc-badee840f4d91ef1-0011",
+        "doc-badee840f4d91ef1-0012",
+        "doc-badee840f4d91ef1-0013",
+        "doc-badee840f4d91ef1-0014",
+        "doc-badee840f4d91ef1-0015",
+        "doc-badee840f4d91ef1-0016",
+        "doc-badee840f4d91ef1-0017",
+        "doc-badee840f4d91ef1-0018",
+        "doc-badee840f4d91ef1-0019",
+        "doc-badee840f4d91ef1-0020",
+        "doc-badee840f4d91ef1-0021",
+        "doc-badee840f4d91ef1-0022",
+        "doc-badee840f4d91ef1-0023",
+        "doc-badee840f4d91ef1-0024",
+        "doc-badee840f4d91ef1-0025",
+        "doc-badee840f4d91ef1-0026",
+        "doc-badee840f4d91ef1-0027",
+        "doc-badee840f4d91ef1-0028",
+        "doc-badee840f4d91ef1-0029",
+        "doc-badee840f4d91ef1-0030",
+        "doc-badee840f4d91ef1-0031",
+        "doc-badee840f4d91ef1-0032",
+        "doc-badee840f4d91ef1-0033",
+        "doc-badee840f4d91ef1-0034",
+        "doc-badee840f4d91ef1-0035",
+        "doc-badee840f4d91ef1-0036"
+      ],
+      "ends_inside_word": 20
+    }
+  },
+  "sha256": {
+    "data/prepared_chunks.jsonl": "8cfe6406d33451fb349a4fb38683e0862bbe17ed7364c0ec9bd1db5213b3ff71",
+    "data/chunks.pkl": "a9a775c4343c32a5305c242c871da2c7ed74b0baac30d7346b05c61b92a6e9a1",
+    "data/prepared_chunks_clean.jsonl": "8cfe6406d33451fb349a4fb38683e0862bbe17ed7364c0ec9bd1db5213b3ff71",
+    "data/chunks_clean.pkl": "a9a775c4343c32a5305c242c871da2c7ed74b0baac30d7346b05c61b92a6e9a1",
+    "data/week3_manifest.json": "f1b6d76ee24f4daf9d79e9925426e88621ed9e5812d059f20f542c2918bd1dea",
+    "data/processed/prepared_text.jsonl": "73c64f4979eb535b030dffa74a837e0702954ae154261af9424de954d8d27f62",
+    "data/pipeline_v1/documents/pipeline_manifest.json": "8f6c57a7010e79f16711697e1a94ceb3a64c7053fc291f789ff9cf2aa1a46b34",
+    "data/pipeline_v1/documents/prepared_text.jsonl": "73c64f4979eb535b030dffa74a837e0702954ae154261af9424de954d8d27f62",
+    "data/week4_comparison_chunks.jsonl": "34fd81ea4fc9fbd08d59141f292bee0946803cba67f1a44064bb32a369010181",
+    "docs/week4_near_duplicate_review.csv": "2c251bca7fbe07b858fdf73ee83599e2303a31d55e1d6436f7a7705facbf478a",
+    "docs/week4_comparison_duplicate_review.csv": "9d10d07e45f13603622f89ab2254b6220d607e8904c9be48ea772ff2aa506796",
+    "docs/week4_comparison_validation.csv": "cd0019752c7ed4bdb5b2cc363e88ee74ff4f00284c46205b9295395dd8c07f7d",
+    "docs/week4_comparison_review.csv": "39f9033c6c57185c4bb155f22e2ed988a64d1be8bc161ecb83d4c8624871c12d",
+    "docs/week4_coverage_comparison.png": "3273873c5a8fd704762c2d20ae5af12fa15a05c9ca4f1a8e534f26b5cb92d792",
+    "docs/week4_quality_summary.json": "549b28a50a33a2940c484e6a2e156f87b07f455638c179e4618fc11550d31b08",
+    "docs/week4_manual_review.csv": "5c79eac0c6d66637d18100e993279d4d90d447a1dc3a31f41f1577f57cc5aed4",
+    "docs/week4_validation_failures.csv": "cd0019752c7ed4bdb5b2cc363e88ee74ff4f00284c46205b9295395dd8c07f7d",
+    "docs/week4_quality_inventory.csv": "e15ce887fa2692ea02da8b7a991caa0fbac3edecd4a5ab26902b1265ee3acf19",
+    "docs/week4_duplicate_review.csv": "9d10d07e45f13603622f89ab2254b6220d607e8904c9be48ea772ff2aa506796",
+    "docs/week4_coverage_by_source.png": "adc3d2ee8d84aafd2995ca2b92cc7d0c59b036408841c560d25db1cb37a89344"
+  }
+}

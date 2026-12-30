@@ -13,6 +13,8 @@
 # Keep Topic 4 checksummed artefacts stable across platforms.
 /data/prepared_chunks*.jsonl text eol=lf
 /data/chunks*.pkl -text
+/data/week4_*.json text eol=lf
+/data/week4_*.jsonl text eol=lf
 /docs/week4_*.csv text eol=lf
 /docs/week4_*.json text eol=lf
 /notebooks/week4_quality.ipynb text eol=lf

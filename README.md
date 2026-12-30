@@ -97,10 +97,10 @@ The two private submission packages follow the Moodle entries for Parts A and B.
 | Part | Work | Files |
 | --- | --- | --- |
 | A | Paired handoff, source re-extraction, quality inventory and Pandera validation | [Executed notebook](notebooks/week4_quality.ipynb) · [Input JSONL](data/prepared_chunks.jsonl) · [Input PKL](data/chunks.pkl) · [Inventory](docs/week4_quality_inventory.csv) · [Pandera cases](docs/week4_validation_failures.csv) · [Case triage](docs/week4_manual_review.csv) |
-| B | Exact duplicate review, source coverage, bias propagation and data governance | [Duplicate review](docs/week4_duplicate_review.csv) · [Source coverage](docs/week4_coverage_by_source.png) · [Coverage and governance](docs/week4_data_quality_report.md#4-representation-coverage-and-bias-assessment) |
-| C | Quality gate, verified exports and lineage | [Final quality report](docs/week4_data_quality_report.md) · [Run summary and SHA-256](docs/week4_quality_summary.json) · [Clean JSONL](data/prepared_chunks_clean.jsonl) · [Clean PKL](data/chunks_clean.pkl) |
+| B | Exact and near-duplicate screening, source coverage, bias and governance | [Exact review](docs/week4_duplicate_review.csv) · [Near-duplicate review](docs/week4_near_duplicate_review.csv) · [Baseline coverage](docs/week4_coverage_by_source.png) · [Coverage comparison](docs/week4_coverage_comparison.png) |
+| C | Quality gate, verified exports and lineage | [Final quality report](docs/week4_data_quality_report.md) · [Baseline run summary](docs/week4_quality_summary.json) · [Lab 4 manifest](data/week4_manifest.json) · [Clean JSONL](data/prepared_chunks_clean.jsonl) · [Clean PKL](data/chunks_clean.pkl) |
 
-The Topic 7 (Week 9) input is the reviewed Topic 4 JSONL or its matching PKL. The seven chunks remain synthetic classroom fixtures. The quality gate permits controlled coursework development with the restrictions documented in the report.
+The Topic 7 (Week 9) input remains the seven-chunk reviewed Topic 4 JSONL or its matching PKL. The [76-chunk comparison](data/week4_comparison_chunks.jsonl) adds one page from each of the two [registered IES guides](data/README.md#topic-2-domain-pdfs). It is held separately for quality analysis. See the [comparison validation](docs/week4_comparison_validation.csv) and [case review](docs/week4_comparison_review.csv) for the distinction between schema flags and the observed PDF extraction defect.
 
 ### Reproduce Lab 4
 
@@ -112,7 +112,7 @@ python -m unittest discover -s tests -v
 python -m jupyter lab notebooks/week4_quality.ipynb
 ```
 
-Run from the repository root or open the notebook in Colab with the Part A or combined ZIP as its input. For independent source extraction, set `STUDYPILOT_WEEK4_RAW_ARCHIVE` to the authorised `Topic_3_Dummy_Datasets.zip` locally, or provide that archive alongside the coursework ZIP in Colab if authorised to do so. Without the original archive, the notebook still checks both Topic 3 manifests and the prepared handoff, and marks independent raw-span extraction N.V. Reproduction saves CSV, JSON, PNG and cleaned corpus files. The notebook also writes `week4_quality_outputs.zip` with the execution outputs.
+Run from the repository root or open the notebook in Colab with the Part A or combined ZIP as its input. Both contain the registered guide PDFs so their full-file fingerprints and original pages can be verified. For independent verification of S01 and S02, set `STUDYPILOT_WEEK4_RAW_ARCHIVE` to the authorised `Topic_3_Dummy_Datasets.zip` locally, or provide that archive alongside the coursework ZIP in Colab if authorised to do so. Without it, the notebook still checks the prepared handoff and both Topic 3 manifests, marks independent verification of S01 and S02 N.V., and verifies the spans for the two guides. The notebook writes the evidence, the reviewed pair, the separate comparison JSONL and a `week4_quality_outputs.zip` archive.
 
 
 ## Repository structure

@@ -1,0 +1,5 @@
+chunk_id,source_id,rule,severity,pandera_check,observed,rationale
+doc-6606dda1f8f8e794-0001,S01,no_demo_heading,manual review,equal_to(True),False,A synthetic heading can be legitimate but should be distinguished from study content.
+doc-11dfcca7f7a35a8c-0001,S02,no_demo_heading,manual review,equal_to(True),False,A synthetic heading can be legitimate but should be distinguished from study content.
+doc-11dfcca7f7a35a8c-0001,S02,dated_edition,manual review,equal_to(True),False,An undated source needs a decision about currency and permitted use.
+doc-11dfcca7f7a35a8c-0002,S02,dated_edition,manual review,equal_to(True),False,An undated source needs a decision about currency and permitted use.

@@ -20,6 +20,7 @@ HANDOFF = "data/prepared_chunks.jsonl"
 HANDOFF_PKL = "data/chunks.pkl"
 CLEAN = "data/prepared_chunks_clean.jsonl"
 CLEAN_PKL = "data/chunks_clean.pkl"
+MAX_CHUNK_CHARACTERS = 128
 LINEAGE = (
     ("data/week3_manifest.json", "data/processed/prepared_text.jsonl"),
     ("data/pipeline_v1/documents/pipeline_manifest.json", "data/pipeline_v1/documents/prepared_text.jsonl"),
@@ -30,10 +31,11 @@ RULES = {
     "source_link": ("Accuracy", "error", "ID, path, document ID, method and source digest must agree with lineage."),
     "valid_locator": ("Consistency", "error", "PDF rows need a positive page only and TXT rows a positive section only."),
     "valid_span": ("Accuracy", "error", "Offsets must be nonnegative and match the length of the prepared text."),
+    "chunk_length": ("Consistency", "error", "Prepared chunks cannot exceed the Topic 3 limit of 128 characters."),
     "valid_encoding": ("Accuracy", "error", "The text must be NFC and free of replacement and control characters, except line feeds and tabs."),
     "unique_id": ("Uniqueness", "error", "Chunk IDs must identify just one record."),
     "raw_span_agrees": ("Accuracy", "error", "The text must agree exactly with the re-extracted normalized source span when the archive is available."),
-    "regular_whitespace": ("Consistency", "warning", "Unexpected spacing merits inspection for extraction noise."),
+    "regular_whitespace": ("Consistency", "warning", "Unexpected internal spacing merits inspection for extraction noise. Window edge whitespace is allowed."),
     "no_demo_heading": ("Accuracy", "manual review", "A synthetic heading can be legitimate but should be distinguished from study content."),
     "dated_edition": ("Timeliness", "manual review", "An undated source needs a decision about currency and permitted use."),
 }
@@ -147,6 +149,7 @@ def inspect_raw(archive, sources):
 
 def build_inventory(rows, sources, units):
     ids = Counter(row.get("chunk_id") for row in rows)
+    verified_sources = {key[0] for key in units}
     records = []
     for row in rows:
         text = row.get("text")
@@ -162,8 +165,12 @@ def build_inventory(rows, sources, units):
         version = source.get("source_version", "")
         chunk_id = row.get("chunk_id")
         synthetic_heading = "synthetic" in (text.splitlines() or [""])[0].casefold()
-        group = "Handbook front matter" if source_id == "S01" and synthetic_heading else (
-            "Handbook sections" if source_id == "S01" else "FAQ entries")
+        if source_id == "S01":
+            group = "Handbook front matter" if synthetic_heading else "Handbook sections"
+        elif source_id == "S02":
+            group = "FAQ entries"
+        else:
+            group = source.get("topic", "Unknown source")
         records.append({
             "chunk_id": chunk_id, "source_id": source_id, "source_path": meta.get("source"),
             "document_id": meta.get("document_id"), "source_sha256": meta.get("source_sha256"),
@@ -178,21 +185,25 @@ def build_inventory(rows, sources, units):
             and chunk_id in source.get("chunk_ids", []) and meta.get("processing") == "paragraph-aware",
             "valid_locator": type(number) is int and number >= 1 and other is None,
             "valid_span": valid_span,
+            "chunk_length": len(text) <= MAX_CHUNK_CHARACTERS,
             "valid_encoding": unicodedata.is_normalized("NFC", text) and "\ufffd" not in text and all(
                 unicodedata.category(char) != "Cc" or char in "\n\t" for char in text),
             "unique_id": ids[chunk_id] == 1,
             "raw_span_agrees": (valid_span and units.get((source_id, locator, number), "")[start:end] == text)
-            if units else None,
-            "regular_whitespace": bool(text) and normalize(text) == text,
+            if source_id in verified_sources else None,
+            "regular_whitespace": bool(text.strip()) and normalize(text) == text.strip(),
             "no_demo_heading": not synthetic_heading,
             "dated_edition": bool(re.search(r"\b(?:19|20)\d{2}\b", version)),
         })
-    return pd.DataFrame(records).astype({"page": "Int64", "section": "Int64"})
+    return pd.DataFrame(records).astype({"page": "Int64", "section": "Int64", "raw_span_agrees": "boolean"})
 
 
 def validate(inventory):
     active = [rule for rule in RULES if not inventory[rule].isna().all()]
-    schema = pa.DataFrameSchema({name: pa.Column(bool, pa.Check.eq(True)) for name in active}, strict=True)
+    schema = pa.DataFrameSchema({
+        name: pa.Column("boolean", pa.Check.eq(True), nullable=True) if name == "raw_span_agrees"
+        else pa.Column(bool, pa.Check.eq(True)) for name in active
+    }, strict=True)
     cases = []
     try:
         schema.validate(inventory[active], lazy=True)
@@ -211,31 +222,70 @@ def validate(inventory):
     counts = Counter(failures["rule"])
     details = [{"rule": name, "dimension": dimension, "severity": severity,
                 "condition": "Diagnostic is True", "rationale": reason,
-                "evaluated": len(inventory) if name in active else 0,
+                "evaluated": int(inventory[name].count()),
                 "flagged": counts[name] if name in active else None}
                for name, (dimension, severity, reason) in RULES.items()]
     return failures, details
 
 
-def review_cases(failures, by_id, sources):
+def review_cases(failures, by_id, sources, units):
     records = []
-    for chunk_id, group in failures.groupby("chunk_id", sort=False):
-        row = by_id[chunk_id]
-        rules = set(group["rule"])
-        version = sources[row["metadata"]["source_id"]]["source_version"]
-        if "error" in set(group["severity"]):
-            classification, action = "Defect", "Stop export and reconcile the source or preparation step."
-        elif "dated_edition" in rules:
-            classification, action = "Uncertain", "Retain for the synthetic trial only. Verify currency and authority before reuse for advice."
-        elif "no_demo_heading" in rules:
-            classification, action = "Valid exception", "Retain the heading as fixture context. Label the corpus synthetic."
+    for event in failures.itertuples(index=False):
+        row = by_id[event.chunk_id]
+        meta = row.get("metadata") or {}
+        locator = "page" if meta.get("page") is not None else "section"
+        location = meta.get(locator)
+        source_text = units.get((event.source_id, locator, location))
+        locator_evidence = f"{event.source_id} {locator} {location}"
+        line = ((row.get("text") or "").splitlines() or [""])[0]
+        if event.severity == "error":
+            original = json.dumps(row, ensure_ascii=False)
+            issue = "The record failed a required validation check."
+            classification = "Defect"
+            action, decision = "Reconcile source or preparation before export.", "Hold"
+            evidence = f"{locator_evidence}. Pandera {event.rule} reported {event.observed}."
+        elif event.rule == "dated_edition":
+            original = sources[event.source_id]["source_version"]
+            issue = "The source version has no recorded year."
+            classification = "Genuine metadata gap / warning"
+            action, decision = "Leave edition unchanged. Require dated authority for policy use.", "Retain for coursework only"
+            evidence = f"{locator_evidence}. Topic 3 records an undated copy."
+            if source_text is not None:
+                evidence += " The inspected FAQ section supplies no date."
+        elif event.rule == "no_demo_heading":
+            original = line
+            issue = "A synthetic heading might be mistaken for study content."
+            classification = "Valid exception / warning"
+            action, decision = "Preserve the marker so synthetic provenance remains visible.", "Retain unchanged"
+            confirmed = "Re-extracted source confirms the heading." if source_text and line in source_text else (
+                "Prepared text carries the heading. Raw confirmation is unavailable for this run.")
+            evidence = f"{locator_evidence}. {confirmed}"
         else:
-            classification, action = "Uncertain", "Inspect the normalized source before altering any content."
-        records.append({"chunk_id": chunk_id, "source_id": row["metadata"]["source_id"],
-                        "flags": "; ".join(sorted(rules)), "classification": classification,
-                        "observed_evidence": f"{row['text'].splitlines()[0]} | {version}", "action_and_reason": action})
-    return pd.DataFrame(records, columns=["chunk_id", "source_id", "flags", "classification",
-                                            "observed_evidence", "action_and_reason"])
+            original = row.get("text")
+            issue = event.rationale
+            classification = "Uncertain extraction warning"
+            action, decision = "Compare with the normalized source before altering content.", "Retain pending review"
+            evidence = f"{locator_evidence}. Pandera {event.rule} reported {event.observed}."
+        records.append({"chunk_id": event.chunk_id, "source_id": event.source_id, "rule": event.rule,
+                        "original_value": original, "detected_issue": issue, "severity": event.severity,
+                        "classification": classification, "corrective_action": action,
+                        "final_decision": decision, "evidence": evidence})
+    return pd.DataFrame(records, columns=["chunk_id", "source_id", "rule", "original_value", "detected_issue",
+                                          "severity", "classification", "corrective_action", "final_decision", "evidence"])
+
+
+def required_missing_counts(rows, sources):
+    """Count missing required values separately from the unused PDF or TXT locator."""
+    counts = dict.fromkeys(["text", "chunk_id", *sorted(METADATA - {"page", "section"}), "applicable_locator"], 0)
+    for row in rows:
+        meta = row.get("metadata") or {}
+        values = {**meta, "text": row.get("text"), "chunk_id": row.get("chunk_id")}
+        path = sources.get(meta.get("source_id"), {}).get("source_filename", "")
+        values["applicable_locator"] = meta.get("page" if path.endswith(".pdf") else "section")
+        for key in counts:
+            value = values.get(key)
+            counts[key] += value is None or (isinstance(value, str) and not value.strip())
+    return counts
 
 
 def duplicate_review(rows):
@@ -268,7 +318,7 @@ def run_quality(root, archive=None):
     units, source_profile = inspect_raw(archive, sources)
     inventory = build_inventory(rows, sources, units)
     failures, rules = validate(inventory)
-    reviews = review_cases(failures, {row["chunk_id"]: row for row in rows}, sources)
+    reviews = review_cases(failures, {row["chunk_id"]: row for row in rows}, sources, units)
     duplicates, fingerprints = duplicate_review(rows)
     coverage = inventory["source_id"].value_counts().sort_index()
     proxy_counts = inventory["coverage_proxy"].value_counts().sort_index()
@@ -309,7 +359,8 @@ def run_quality(root, archive=None):
         "min_characters": int(inventory["characters"].min()), "max_characters": int(inventory["characters"].max()),
         "distinct_normalized_fingerprints": fingerprints, "exact_duplicate_rows": len(duplicates),
         "hard_failures": int((failures["severity"] == "error").sum()),
-        "soft_flag_events": len(failures), "flagged_records": len(reviews), "rules": rules,
+        "soft_flag_events": len(failures), "flagged_records": int(failures["chunk_id"].nunique()), "rules": rules,
+        "required_missing_counts": required_missing_counts(rows, sources),
         "raw_profiles": source_profile,
         "raw_spans_verified": int(inventory["raw_span_agrees"].sum()) if units else None,
         "source_archive_sha256": sha256(archive.read_bytes()) if archive else None,
