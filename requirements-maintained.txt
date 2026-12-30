@@ -1,0 +1,4 @@
+# Supported local application profile on the maintenance branch.
+# requirements.txt remains the checksum-bound coursework profile.
+pypdf==7.2.0
+jsonschema==4.26.0

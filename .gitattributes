@@ -49,3 +49,6 @@
 /src/week7_retrieval.py text eol=lf
 /docs/week7_*.md text eol=lf
 /tests/test_week7_retrieval.py text eol=lf
+
+# The Topic 7 bundle also locks the original lexical implementation.
+/src/study.py text eol=lf

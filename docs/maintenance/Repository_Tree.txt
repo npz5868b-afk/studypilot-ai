@@ -1,0 +1,331 @@
+StudyPilot AI before/after repository inventory
+Before: 241469a1d1fcc5d044fce05db687bb7bf9ec36fe (topic7-v2)
+After: maintenance/repository-audit, direct maintenance successor
+
+Tracked files by directory
+Directory                       Before  After
+(root)                              5      7
+config                              6      6
+data                               17     17
+docs                               48     52
+evaluation                         42     42
+notebooks                           6      5
+prompts                             4      4
+releases                            0      1
+scripts                             0      2
+src                                10     10
+tests                               5      5
+Total                             143    151
+
+Before — full tracked tree
+.gitattributes
+.gitignore
+README.md
+config/integration_bundle_v1.json
+config/integration_configs_v1.json
+config/week6_context_policy_v1.json
+config/week6_output_schema_v1.json
+config/week7_retrieval_config.json
+config/week7_v2_bundle.json
+data/README.md
+data/chunks.pkl
+data/chunks_clean.pkl
+data/ies_organizing_instruction.pdf
+data/ies_postsecondary_learning.pdf
+data/pipeline_v1/documents/pipeline_manifest.json
+data/pipeline_v1/documents/prepared_text.jsonl
+data/prepared_chunks.jsonl
+data/prepared_chunks_clean.jsonl
+data/processed/prepared_text.jsonl
+data/sample_notes.en.txt
+data/sample_notes.ms.txt
+data/sample_notes.zh.txt
+data/week3_manifest.json
+data/week3_source_inspection.json
+data/week4_comparison_chunks.jsonl
+data/week4_manifest.json
+docs/lab1/StudyPilot_AI_Lab1_Report_Final.docx
+docs/lab1/StudyPilot_AI_Lab1_Report_Final.pdf
+docs/lab1/part-a/SUBMISSION_README.md
+docs/lab1/part-a/week1_observation_sheet.md
+docs/lab1/part-b/SUBMISSION_README.md
+docs/lab1/part-b/week1_system_map.drawio
+docs/lab1/part-b/week1_system_map.png
+docs/lab1/part-b/week1_system_map_notes.md
+docs/lab1/part-c/SUBMISSION_README.md
+docs/lab1/part-c/StudyPilot_AI_Week1_Project_Scope.docx
+docs/lab1/part-c/week1_project_scope.md
+docs/week1_project_scope.md
+docs/week2_architecture_decisions.md
+docs/week2_architecture_v1.drawio
+docs/week2_architecture_v1.png
+docs/week2_evaluation_criteria.md
+docs/week2_requirements.md
+docs/week3_corpus_handoff.md
+docs/week3_data_inventory.md
+docs/week3_pipeline_decisions.md
+docs/week3_pipeline_diagram.png
+docs/week4_comparison_duplicate_review.csv
+docs/week4_comparison_review.csv
+docs/week4_comparison_validation.csv
+docs/week4_coverage_by_source.png
+docs/week4_coverage_comparison.png
+docs/week4_data_quality_report.md
+docs/week4_duplicate_review.csv
+docs/week4_manual_review.csv
+docs/week4_near_duplicate_review.csv
+docs/week4_quality_inventory.csv
+docs/week4_quality_summary.json
+docs/week4_validation_failures.csv
+docs/week5_candidate_evidence.md
+docs/week5_cost_analysis.md
+docs/week5_execution_environment.json
+docs/week5_hard_filter_matrix.csv
+docs/week5_model_selection_decision_record.md
+docs/week5_model_selection_decision_record.pdf
+docs/week5_protocol.md
+docs/week6_integration_report.md
+docs/week6_integration_report.pdf
+docs/week6_model_selection_decision_record.md
+docs/week7_architecture.md
+docs/week7_final_audit.md
+docs/week7_reproducibility.md
+docs/week7_step0_audit.md
+docs/week7_v2_report.md
+evaluation/browser_checks.json
+evaluation/evidence/01-english-source-retrieval.png
+evaluation/evidence/02-chinese-practice.png
+evaluation/evidence/03-malay-pdf-revision.png
+evaluation/release_browser_checks.json
+evaluation/release_results.json
+evaluation/release_unit_tests.txt
+evaluation/results.json
+evaluation/run.py
+evaluation/unit_tests.txt
+evaluation/week5_adjudication.json
+evaluation/week5_candidates.json
+evaluation/week5_evaluation_results.csv
+evaluation/week5_gpu_attempt.json
+evaluation/week5_private_eval.json
+evaluation/week5_run.json
+evaluation/week5_summary.json
+evaluation/week6_execution_records.json
+evaluation/week6_http_demo.json
+evaluation/week6_http_demo.py
+evaluation/week6_integration_results.csv
+evaluation/week6_model_comparison.json
+evaluation/week6_model_screen.csv
+evaluation/week6_model_screen_raw.json
+evaluation/week6_prompt_context_comparison.csv
+evaluation/week6_run.py
+evaluation/week6_security_cases.json
+evaluation/week6_security_tests.csv
+evaluation/week6_v1_0_attempt.json
+evaluation/week7_browser.cjs
+evaluation/week7_clean_reproduction.json
+evaluation/week7_enhancement_checks.csv
+evaluation/week7_execution_records.json
+evaluation/week7_failure_diagnosis.json
+evaluation/week7_retrieval_cases.json
+evaluation/week7_retrieval_records.json
+evaluation/week7_retrieval_results.csv
+evaluation/week7_run.py
+evaluation/week7_smoke.py
+evaluation/week7_smoke_records.json
+evaluation/week7_step0_records.json
+evaluation/week7_v2_results.csv
+notebooks/.gitkeep
+notebooks/week3_pipeline.ipynb
+notebooks/week4_quality.ipynb
+notebooks/week5_model_selection.ipynb
+notebooks/week6_ai_integration.ipynb
+notebooks/week7_ai_enhancement.ipynb
+prompts/grounded_explanation.txt
+prompts/week6_v1.txt
+prompts/week6_v2.txt
+prompts/week6_v3.txt
+requirements-week4.txt
+requirements.txt
+src/ai_service.py
+src/server.py
+src/study.py
+src/web/app.css
+src/web/app.js
+src/web/index.html
+src/week4_comparison.py
+src/week4_quality.py
+src/week5_eval.py
+src/week7_retrieval.py
+tests/test_studypilot.py
+tests/test_week4_quality.py
+tests/test_week5_eval.py
+tests/test_week6_service.py
+tests/test_week7_retrieval.py
+
+After — full tracked tree
+.gitattributes
+.gitignore
+README.md
+config/integration_bundle_v1.json
+config/integration_configs_v1.json
+config/week6_context_policy_v1.json
+config/week6_output_schema_v1.json
+config/week7_retrieval_config.json
+config/week7_v2_bundle.json
+data/README.md
+data/chunks.pkl
+data/chunks_clean.pkl
+data/ies_organizing_instruction.pdf
+data/ies_postsecondary_learning.pdf
+data/pipeline_v1/documents/pipeline_manifest.json
+data/pipeline_v1/documents/prepared_text.jsonl
+data/prepared_chunks.jsonl
+data/prepared_chunks_clean.jsonl
+data/processed/prepared_text.jsonl
+data/sample_notes.en.txt
+data/sample_notes.ms.txt
+data/sample_notes.zh.txt
+data/week3_manifest.json
+data/week3_source_inspection.json
+data/week4_comparison_chunks.jsonl
+data/week4_manifest.json
+docs/lab1/StudyPilot_AI_Lab1_Report_Final.docx
+docs/lab1/StudyPilot_AI_Lab1_Report_Final.pdf
+docs/lab1/part-a/SUBMISSION_README.md
+docs/lab1/part-a/week1_observation_sheet.md
+docs/lab1/part-b/SUBMISSION_README.md
+docs/lab1/part-b/week1_system_map.drawio
+docs/lab1/part-b/week1_system_map.png
+docs/lab1/part-b/week1_system_map_notes.md
+docs/lab1/part-c/SUBMISSION_README.md
+docs/lab1/part-c/StudyPilot_AI_Week1_Project_Scope.docx
+docs/lab1/part-c/week1_project_scope.md
+docs/maintenance/Regression_Test_Report.md
+docs/maintenance/Repository_Audit_Report.md
+docs/maintenance/Repository_Tree.txt
+docs/maintenance/Security_and_Privacy_Audit.md
+docs/week1_project_scope.md
+docs/week2_architecture_decisions.md
+docs/week2_architecture_v1.drawio
+docs/week2_architecture_v1.png
+docs/week2_evaluation_criteria.md
+docs/week2_requirements.md
+docs/week3_corpus_handoff.md
+docs/week3_data_inventory.md
+docs/week3_pipeline_decisions.md
+docs/week3_pipeline_diagram.png
+docs/week4_comparison_duplicate_review.csv
+docs/week4_comparison_review.csv
+docs/week4_comparison_validation.csv
+docs/week4_coverage_by_source.png
+docs/week4_coverage_comparison.png
+docs/week4_data_quality_report.md
+docs/week4_duplicate_review.csv
+docs/week4_manual_review.csv
+docs/week4_near_duplicate_review.csv
+docs/week4_quality_inventory.csv
+docs/week4_quality_summary.json
+docs/week4_validation_failures.csv
+docs/week5_candidate_evidence.md
+docs/week5_cost_analysis.md
+docs/week5_execution_environment.json
+docs/week5_hard_filter_matrix.csv
+docs/week5_model_selection_decision_record.md
+docs/week5_model_selection_decision_record.pdf
+docs/week5_protocol.md
+docs/week6_integration_report.md
+docs/week6_integration_report.pdf
+docs/week6_model_selection_decision_record.md
+docs/week7_architecture.md
+docs/week7_final_audit.md
+docs/week7_reproducibility.md
+docs/week7_step0_audit.md
+docs/week7_v2_report.md
+evaluation/browser_checks.json
+evaluation/evidence/01-english-source-retrieval.png
+evaluation/evidence/02-chinese-practice.png
+evaluation/evidence/03-malay-pdf-revision.png
+evaluation/release_browser_checks.json
+evaluation/release_results.json
+evaluation/release_unit_tests.txt
+evaluation/results.json
+evaluation/run.py
+evaluation/unit_tests.txt
+evaluation/week5_adjudication.json
+evaluation/week5_candidates.json
+evaluation/week5_evaluation_results.csv
+evaluation/week5_gpu_attempt.json
+evaluation/week5_private_eval.json
+evaluation/week5_run.json
+evaluation/week5_summary.json
+evaluation/week6_execution_records.json
+evaluation/week6_http_demo.json
+evaluation/week6_http_demo.py
+evaluation/week6_integration_results.csv
+evaluation/week6_model_comparison.json
+evaluation/week6_model_screen.csv
+evaluation/week6_model_screen_raw.json
+evaluation/week6_prompt_context_comparison.csv
+evaluation/week6_run.py
+evaluation/week6_security_cases.json
+evaluation/week6_security_tests.csv
+evaluation/week6_v1_0_attempt.json
+evaluation/week7_browser.cjs
+evaluation/week7_clean_reproduction.json
+evaluation/week7_enhancement_checks.csv
+evaluation/week7_execution_records.json
+evaluation/week7_failure_diagnosis.json
+evaluation/week7_retrieval_cases.json
+evaluation/week7_retrieval_records.json
+evaluation/week7_retrieval_results.csv
+evaluation/week7_run.py
+evaluation/week7_smoke.py
+evaluation/week7_smoke_records.json
+evaluation/week7_step0_records.json
+evaluation/week7_v2_results.csv
+notebooks/week3_pipeline.ipynb
+notebooks/week4_quality.ipynb
+notebooks/week5_model_selection.ipynb
+notebooks/week6_ai_integration.ipynb
+notebooks/week7_ai_enhancement.ipynb
+prompts/grounded_explanation.txt
+prompts/week6_v1.txt
+prompts/week6_v2.txt
+prompts/week6_v3.txt
+releases/README.md
+requirements-dev.txt
+requirements-maintained.txt
+requirements-week4.txt
+requirements.txt
+scripts/README.md
+scripts/verify_release.py
+src/ai_service.py
+src/server.py
+src/study.py
+src/web/app.css
+src/web/app.js
+src/web/index.html
+src/week4_comparison.py
+src/week4_quality.py
+src/week5_eval.py
+src/week7_retrieval.py
+tests/test_studypilot.py
+tests/test_week4_quality.py
+tests/test_week5_eval.py
+tests/test_week6_service.py
+tests/test_week7_retrieval.py
+
+Changes
+M .gitattributes
+M .gitignore
+M README.md
+A docs/maintenance/Regression_Test_Report.md
+A docs/maintenance/Repository_Audit_Report.md
+A docs/maintenance/Repository_Tree.txt
+A docs/maintenance/Security_and_Privacy_Audit.md
+D notebooks/.gitkeep
+A releases/README.md
+A requirements-dev.txt
+A requirements-maintained.txt
+A scripts/README.md
+A scripts/verify_release.py

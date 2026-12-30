@@ -48,3 +48,10 @@ StudyPilot_AI_Lab1_Part*.zip
 
 # Topic 4 execution download
 /week4_quality_outputs.zip
+
+# Private local benchmark notes and fresh experiment outputs
+/evaluation/topic5_supplementary/
+/topic7_reproduction/
+/audit-output/
+/StudyPilot_AI_Lab*_Final_Submission/
+/StudyPilot_AI_Lab*_Part*.zip
