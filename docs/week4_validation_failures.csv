@@ -1,0 +1,7 @@
+rule_id,rule,condition,records_checked,failures,failure_rate_percent,decision_if_failed,rationale,observed_result
+Q1,Non-empty chunk text,text.strip() has at least one character,7,0,0.0,Hard fail,Empty chunks cannot support evidence retrieval.,PASS
+Q2,Source provenance present,source_id and source path are non-empty,7,0,0.0,Hard fail,Untraceable evidence cannot satisfy FR2 / RAI2.,PASS
+Q3,Valid source locator,exactly one of page or section is present,7,0,0.0,Hard fail,Each excerpt needs a usable location.,PASS
+Q4,Valid source fingerprint,64 lowercase hexadecimal SHA-256 characters,7,0,0.0,Hard fail,Fingerprint identifies the source version.,PASS
+Q5,Valid character span,non-negative start and end greater than start,7,0,0.0,Hard fail,Invalid spans undermine traceability.,PASS
+Q6,Corruption / noise scan,no NUL/replacement characters or excessive repeated whitespace,7,0,0.0,Warning,Inspect against source before repair.,PASS
