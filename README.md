@@ -53,7 +53,7 @@ Enter a topic or question to rank relevant passages, or leave it blank for a sho
 
 ### Optional English AI explanation
 
-The core application works offline after installing the Python dependency. To use the English AI draft, install [Ollama](https://docs.ollama.com/quickstart), make `llama3.2:1b` available with `ollama pull llama3.2:1b`, and start Ollama locally. The app connects to loopback port 11434 by default. If Ollama runs on a different local port, set `STUDYPILOT_OLLAMA_PORT` before starting StudyPilot. The draft sends only the typed question and up to three matching excerpts to the local model. Check AI draft claims against the passages. The app checks source IDs and falls back to the extracts if the local model is unavailable or its response fails validation.
+The core application works offline after installing its Python dependencies. For the optional English study draft, install [Ollama](https://docs.ollama.com/quickstart) and run `ollama pull qwen3:4b-instruct-2507-q4_K_M`. Run Ollama on loopback with `OLLAMA_NO_CLOUD=1`. StudyPilot uses port 11434 by default or the local port in `STUDYPILOT_OLLAMA_PORT`. The draft service checks the installed model manifest against the [integration bundle](config/integration_bundle_v1.json), verifies citation labels, and displays the original selected excerpts. Refused or unsupported requests receive a study-oriented redirect. The source view remains available if the model service is unavailable.
 
 ### Reproduce checks
 
@@ -128,6 +128,18 @@ Topic 5 compares three pinned local instruction models on ten English static-evi
 The notebook defaults to replaying the archived local evidence. Run it in Jupyter from the repository or the extracted Part B ZIP. The runner uses the standard library. Install `jupyterlab` for the notebook and `psutil` for optional RAM profiling. To run live, use a separate checkout or extracted copy and start Ollama with `OLLAMA_NO_CLOUD=1` and `OLLAMA_HOST=127.0.0.1:11490`. Install the three tags in the [candidate lock](evaluation/week5_candidates.json) and compare the local manifest hashes. Set `STUDYPILOT_WEEK5_LIVE=1` and `STUDYPILOT_WEEK5_PORT` to that port in the notebook environment. Re-adjudicate novel responses before interpreting them. The evidence record reports the actual CPU-only run and initial GPU timeout separately.
 
 All 36 regression and release tests passed (25 existing and 11 Topic 5 tests). Run `python -m unittest discover -s tests -v` with the existing application and Lab 4 dependencies installed.
+
+## Lab 6 AI integration
+
+StudyPilot uses `qwen3:4b-instruct-2507-q4_K_M` with the promoted V1 prompt in bundle 1.1.0. The saved service scored 10/10 on the frozen synthetic items and passed all six integrated security and normal-use cases. This controlled result leaves formal multilingual, privacy and broader relevance testing for later work.
+
+| Part | Evidence |
+| --- | --- |
+| A | [Prompts and configurations](config/integration_configs_v1.json) · [Comparison CSV](evaluation/week6_prompt_context_comparison.csv) · [Model decision](docs/week6_model_selection_decision_record.md) |
+| B | [Context policy](config/week6_context_policy_v1.json) · [Output schema](config/week6_output_schema_v1.json) · [Security checks](evaluation/week6_security_tests.csv) |
+| C | [Saved service](src/ai_service.py) · [Executed notebook](notebooks/week6_ai_integration.ipynb) · [Integrated checks](evaluation/week6_integration_results.csv) · [Report](docs/week6_integration_report.md) · [PDF](docs/week6_integration_report.pdf) |
+
+The [experiment runner](evaluation/week6_run.py) uses the same module as the app. Live runs write experiment outputs, so use a separate checkout or extracted Part C package. Install the main dependencies. Start Ollama with `OLLAMA_HOST=127.0.0.1:11493` and `OLLAMA_NO_CLOUD=1`, and pull the two exact tags in the [matched comparison](evaluation/week6_model_comparison.json). Run `python evaluation/week6_run.py head`, then repeat the command with `compare` and `finish`. Install Jupyter to replay the archived notebook and set `STUDYPILOT_WEEK6_NOTEBOOK_LIVE=1`, `STUDYPILOT_OLLAMA_PORT=11493` to include the optional live demonstration. All 45 regression tests passed with the application and Lab 4 dependencies installed.
 
 ## Repository structure
 

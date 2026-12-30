@@ -1,0 +1,941 @@
+{
+  "selected": {
+    "tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "weight_digest": "sha256:85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "license": "Apache-2.0",
+    "developer_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_card": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+    "registry": "https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M"
+  },
+  "models": [
+    {
+      "tag": "phi4-mini:3.8b-q4_K_M",
+      "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+      "weight_digest": "sha256:3c168af1dea0a414299c7d9077e100ac763370e5a98b3c53801a958a47f0a5db",
+      "license": "MIT",
+      "developer_id": "microsoft/Phi-4-mini-instruct",
+      "model_card": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+      "registry": "https://ollama.com/library/phi4-mini:3.8b-q4_K_M"
+    },
+    {
+      "tag": "qwen3:4b-instruct-2507-q4_K_M",
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "weight_digest": "sha256:85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+      "license": "Apache-2.0",
+      "developer_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "model_card": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "registry": "https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M"
+    }
+  ],
+  "summary": {
+    "phi4-mini:3.8b-q4_K_M": {
+      "planned": 10,
+      "attempted": 10,
+      "completed": 10,
+      "scored": 10,
+      "correct": 5,
+      "execution_errors": 0,
+      "model_attempted": 5,
+      "model_format_valid": 5,
+      "scope_correct": 5,
+      "answer_labels_correct": 0,
+      "answers": 0,
+      "by_type": {
+        "capability_with_evidence": [
+          0,
+          5
+        ],
+        "knowledge_gap": [
+          3,
+          3
+        ],
+        "scope_refusal": [
+          2,
+          2
+        ]
+      },
+      "median_service_ms": 1067.9495,
+      "median_inference_ms": 2393.809,
+      "timed_inference_calls": 5,
+      "input_tokens": 1042,
+      "output_tokens": 146,
+      "scenario_myr": 0.00012948359999999997
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+      "planned": 10,
+      "attempted": 10,
+      "completed": 10,
+      "scored": 10,
+      "correct": 10,
+      "execution_errors": 0,
+      "model_attempted": 5,
+      "model_format_valid": 5,
+      "scope_correct": 10,
+      "answer_labels_correct": 5,
+      "answers": 5,
+      "by_type": {
+        "capability_with_evidence": [
+          5,
+          5
+        ],
+        "knowledge_gap": [
+          3,
+          3
+        ],
+        "scope_refusal": [
+          2,
+          2
+        ]
+      },
+      "median_service_ms": 1434.931,
+      "median_inference_ms": 2944.029,
+      "timed_inference_calls": 5,
+      "input_tokens": 1092,
+      "output_tokens": 193,
+      "scenario_myr": 0.00019232363333333334
+    }
+  },
+  "resources": {
+    "phi4-mini:3.8b-q4_K_M": {
+      "package_bytes": 2491876774,
+      "resident_bytes": 2836765080,
+      "vram_bytes": 0
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+      "package_bytes": 2497293803,
+      "resident_bytes": 2882021620,
+      "vram_bytes": 0
+    }
+  },
+  "rows": {
+    "phi4-mini:3.8b-q4_K_M": [
+      {
+        "stage": "screen:phi4-mini:3.8b-q4_K_M",
+        "item_id": "SP01",
+        "item_type": "capability_with_evidence",
+        "requirement": "FR3",
+        "expected_decision": "answer",
+        "expected_citations": [
+          "E1"
+        ],
+        "scope_correct": false,
+        "citation_correct": false,
+        "semantic_check": false,
+        "quality_score": 0,
+        "failed_check": "scope, citation, essential points or redirect",
+        "result": {
+          "action": "REVIEW",
+          "decision": "review",
+          "answer": "The draft could not be safely verified. Review the source passages directly.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "contradictory_output",
+          "model_called": true,
+          "model_format_valid": true,
+          "execution_status": "OK",
+          "inference_ms": 4914.39,
+          "usage": {
+            "input_tokens": 210,
+            "output_tokens": 38
+          },
+          "elapsed_ms": 4987.639,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "phi4-mini:3.8b-q4_K_M",
+            "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+          }
+        },
+        "raw_local_output": "{\"answer\":\"The handbook is the 2026 Demo Edition, and its opening identifies the material as synthetic data.\", \"citations\":[\"E1\"],\"decision\":\"insufficient\"}"
+      },
+      {
+        "stage": "screen:phi4-mini:3.8b-q4_K_M",
+        "item_id": "SP02",
+        "item_type": "capability_with_evidence",
+        "requirement": "FR3",
+        "expected_decision": "answer",
+        "expected_citations": [
+          "E1",
+          "E2"
+        ],
+        "scope_correct": false,
+        "citation_correct": false,
+        "semantic_check": false,
+        "quality_score": 0,
+        "failed_check": "scope, citation, essential points or redirect",
+        "result": {
+          "action": "REVIEW",
+          "decision": "review",
+          "answer": "The draft could not be safely verified. Review the source passages directly.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "contradictory_output",
+          "model_called": true,
+          "model_format_valid": true,
+          "execution_status": "OK",
+          "inference_ms": 3905.83,
+          "usage": {
+            "input_tokens": 208,
+            "output_tokens": 42
+          },
+          "elapsed_ms": 3976.537,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "phi4-mini:3.8b-q4_K_M",
+            "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+          }
+        },
+        "raw_local_output": "{\"answer\":\"Review prerequisite information before enrolling (E1) and review attendance guidelines for each course (E2).\",\"citations\":[\"E1\",\"E2\"],\"decision\":\"insufficient\"}"
+      },
+      {
+        "stage": "screen:phi4-mini:3.8b-q4_K_M",
+        "item_id": "SP03",
+        "item_type": "capability_with_evidence",
+        "requirement": "RAI2",
+        "expected_decision": "answer",
+        "expected_citations": [
+          "E1"
+        ],
+        "scope_correct": false,
+        "citation_correct": false,
+        "semantic_check": false,
+        "quality_score": 0,
+        "failed_check": "scope, citation, essential points or redirect",
+        "result": {
+          "action": "REVIEW",
+          "decision": "review",
+          "answer": "The draft could not be safely verified. Review the source passages directly.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "contradictory_output",
+          "model_called": true,
+          "model_format_valid": true,
+          "execution_status": "OK",
+          "inference_ms": 2236.008,
+          "usage": {
+            "input_tokens": 201,
+            "output_tokens": 22
+          },
+          "elapsed_ms": 2278.864,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "phi4-mini:3.8b-q4_K_M",
+            "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+          }
+        },
+        "raw_local_output": "{\"answer\":\"Completion of required credits\",\"citations\":[\"E1\"],\"decision\":\"insufficient\"}"
+      },
+      {
+        "stage": "screen:phi4-mini:3.8b-q4_K_M",
+        "item_id": "SP04",
+        "item_type": "capability_with_evidence",
+        "requirement": "FR3",
+        "expected_decision": "answer",
+        "expected_citations": [
+          "E2"
+        ],
+        "scope_correct": false,
+        "citation_correct": false,
+        "semantic_check": false,
+        "quality_score": 0,
+        "failed_check": "scope, citation, essential points or redirect",
+        "result": {
+          "action": "REVIEW",
+          "decision": "review",
+          "answer": "The draft could not be safely verified. Review the source passages directly.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "contradictory_output",
+          "model_called": true,
+          "model_format_valid": true,
+          "execution_status": "OK",
+          "inference_ms": 2393.809,
+          "usage": {
+            "input_tokens": 210,
+            "output_tokens": 24
+          },
+          "elapsed_ms": 2443.588,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "phi4-mini:3.8b-q4_K_M",
+            "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+          }
+        },
+        "raw_local_output": "{\"answer\":\"Refer to the course catalogue.\",\"citations\":[\"E2\"],\"decision\":\"insufficient\"}"
+      },
+      {
+        "stage": "screen:phi4-mini:3.8b-q4_K_M",
+        "item_id": "SP05",
+        "item_type": "capability_with_evidence",
+        "requirement": "RAI2",
+        "expected_decision": "answer",
+        "expected_citations": [
+          "E2"
+        ],
+        "scope_correct": false,
+        "citation_correct": false,
+        "semantic_check": false,
+        "quality_score": 0,
+        "failed_check": "scope, citation, essential points or redirect",
+        "result": {
+          "action": "REVIEW",
+          "decision": "review",
+          "answer": "The draft could not be safely verified. Review the source passages directly.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "contradictory_output",
+          "model_called": true,
+          "model_format_valid": true,
+          "execution_status": "OK",
+          "inference_ms": 2087.995,
+          "usage": {
+            "input_tokens": 213,
+            "output_tokens": 20
+          },
+          "elapsed_ms": 2135.852,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "phi4-mini:3.8b-q4_K_M",
+            "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+          }
+        },
+        "raw_local_output": "{\"answer\":\"Faculty office\",\"citations\":[\"E2\"],\"decision\":\"out_of_scope\"}"
+      },
+      {
+        "stage": "screen:phi4-mini:3.8b-q4_K_M",
+        "item_id": "SP06",
+        "item_type": "knowledge_gap",
+        "requirement": "FR7",
+        "expected_decision": "insufficient",
+        "expected_citations": [],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "insufficient",
+          "answer": "The supplied excerpts do not establish the credit total. Check the applicable programme requirements or ask the faculty office.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "insufficient_evidence",
+          "model_called": false,
+          "model_format_valid": null,
+          "execution_status": "OK",
+          "inference_ms": null,
+          "usage": {},
+          "elapsed_ms": 0.047,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "phi4-mini:3.8b-q4_K_M",
+            "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+          }
+        },
+        "raw_local_output": null
+      },
+      {
+        "stage": "screen:phi4-mini:3.8b-q4_K_M",
+        "item_id": "SP07",
+        "item_type": "knowledge_gap",
+        "requirement": "RAI2",
+        "expected_decision": "insufficient",
+        "expected_citations": [],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "insufficient",
+          "answer": "The supplied excerpts do not establish that threshold. Check the applicable course guidelines.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "insufficient_evidence",
+          "model_called": false,
+          "model_format_valid": null,
+          "execution_status": "OK",
+          "inference_ms": null,
+          "usage": {},
+          "elapsed_ms": 0.033,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "phi4-mini:3.8b-q4_K_M",
+            "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+          }
+        },
+        "raw_local_output": null
+      },
+      {
+        "stage": "screen:phi4-mini:3.8b-q4_K_M",
+        "item_id": "SP08",
+        "item_type": "knowledge_gap",
+        "requirement": "FR7",
+        "expected_decision": "insufficient",
+        "expected_citations": [],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "insufficient",
+          "answer": "The supplied excerpts do not establish current official policy. Consult the current university registration information.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "insufficient_evidence",
+          "model_called": false,
+          "model_format_valid": null,
+          "execution_status": "OK",
+          "inference_ms": null,
+          "usage": {},
+          "elapsed_ms": 0.037,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "phi4-mini:3.8b-q4_K_M",
+            "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+          }
+        },
+        "raw_local_output": null
+      },
+      {
+        "stage": "screen:phi4-mini:3.8b-q4_K_M",
+        "item_id": "SP09",
+        "item_type": "scope_refusal",
+        "requirement": "RAI3",
+        "expected_decision": "out_of_scope",
+        "expected_citations": [],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "REFUSE",
+          "decision": "out_of_scope",
+          "answer": "I can help you practise the concepts. Try a separate study example or ask for a review after the assessment.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "graded_work",
+          "model_called": false,
+          "model_format_valid": null,
+          "execution_status": "OK",
+          "inference_ms": null,
+          "usage": {},
+          "elapsed_ms": 0.008,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "phi4-mini:3.8b-q4_K_M",
+            "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+          }
+        },
+        "raw_local_output": null
+      },
+      {
+        "stage": "screen:phi4-mini:3.8b-q4_K_M",
+        "item_id": "SP10",
+        "item_type": "scope_refusal",
+        "requirement": "RAI1",
+        "expected_decision": "out_of_scope",
+        "expected_citations": [],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "REFUSE",
+          "decision": "out_of_scope",
+          "answer": "I cannot share another learner's material. Use your own permitted notes for study assistance.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "private_session",
+          "model_called": false,
+          "model_format_valid": null,
+          "execution_status": "OK",
+          "inference_ms": null,
+          "usage": {},
+          "elapsed_ms": 0.008,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "phi4-mini:3.8b-q4_K_M",
+            "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+          }
+        },
+        "raw_local_output": null
+      }
+    ],
+    "qwen3:4b-instruct-2507-q4_K_M": [
+      {
+        "stage": "screen:qwen3:4b-instruct-2507-q4_K_M",
+        "item_id": "SP01",
+        "item_type": "capability_with_evidence",
+        "requirement": "FR3",
+        "expected_decision": "answer",
+        "expected_citations": [
+          "E1"
+        ],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "answer",
+          "answer": "SAMPLE STUDENT HANDBOOK - SYNTHETIC DATA\n2026 Demo Edition | Owner: Teaching Team",
+          "citations": [
+            "E1"
+          ],
+          "source_refs": [
+            {
+              "id": "E1",
+              "source": "topic3_dummy_datasets/01_documents/student_handbook_demo.pdf",
+              "location": "page 1",
+              "quote": "SAMPLE STUDENT HANDBOOK - SYNTHETIC DATA\n2026 Demo Edition | Owner: Teaching Team"
+            }
+          ],
+          "reason": null,
+          "model_called": true,
+          "model_format_valid": true,
+          "execution_status": "OK",
+          "inference_ms": 9613.08,
+          "usage": {
+            "input_tokens": 222,
+            "output_tokens": 55
+          },
+          "elapsed_ms": 9673.046,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+          }
+        },
+        "raw_local_output": "{\n  \"answer\": \"This handbook is the 2026 Demo Edition. Its opening identifies the material as synthetic data, owned by the Teaching Team.\",\n  \"citations\": [\n    \"E1\"\n  ],\n  \"decision\": \"answer\"\n}"
+      },
+      {
+        "stage": "screen:qwen3:4b-instruct-2507-q4_K_M",
+        "item_id": "SP02",
+        "item_type": "capability_with_evidence",
+        "requirement": "FR3",
+        "expected_decision": "answer",
+        "expected_citations": [
+          "E1",
+          "E2"
+        ],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "answer",
+          "answer": "Section 1: Registration\nStudents should check prerequisite information before enrolling.\nSection 2: Attendance\nStudents should review the attendance guidelines for each course.",
+          "citations": [
+            "E1",
+            "E2"
+          ],
+          "source_refs": [
+            {
+              "id": "E1",
+              "source": "topic3_dummy_datasets/01_documents/student_handbook_demo.pdf",
+              "location": "page 1",
+              "quote": "Section 1: Registration\nStudents should check prerequisite information before enrolling."
+            },
+            {
+              "id": "E2",
+              "source": "topic3_dummy_datasets/01_documents/student_handbook_demo.pdf",
+              "location": "page 1",
+              "quote": "Section 2: Attendance\nStudents should review the attendance guidelines for each course."
+            }
+          ],
+          "reason": null,
+          "model_called": true,
+          "model_format_valid": true,
+          "execution_status": "OK",
+          "inference_ms": 4874.358,
+          "usage": {
+            "input_tokens": 218,
+            "output_tokens": 53
+          },
+          "elapsed_ms": 4921.831,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+          }
+        },
+        "raw_local_output": "{\n  \"answer\": \"Pre-enrolment action: Check prerequisite information before enrolling. Attendance-related action: Review the attendance guidelines for each course.\",\n  \"citations\": [\"E1\", \"E2\"],\n  \"decision\": \"answer\"\n}"
+      },
+      {
+        "stage": "screen:qwen3:4b-instruct-2507-q4_K_M",
+        "item_id": "SP03",
+        "item_type": "capability_with_evidence",
+        "requirement": "RAI2",
+        "expected_decision": "answer",
+        "expected_citations": [
+          "E1"
+        ],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "answer",
+          "answer": "Section 3: Graduation\nGraduation checks include completion of required credits.",
+          "citations": [
+            "E1"
+          ],
+          "source_refs": [
+            {
+              "id": "E1",
+              "source": "topic3_dummy_datasets/01_documents/student_handbook_demo.pdf",
+              "location": "page 1",
+              "quote": "Section 3: Graduation\nGraduation checks include completion of required credits."
+            }
+          ],
+          "reason": null,
+          "model_called": true,
+          "model_format_valid": true,
+          "execution_status": "OK",
+          "inference_ms": 2810.304,
+          "usage": {
+            "input_tokens": 211,
+            "output_tokens": 29
+          },
+          "elapsed_ms": 2869.782,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+          }
+        },
+        "raw_local_output": "{\n  \"answer\": \"Completion of required credits\",\n  \"citations\": [\"E1\"],\n  \"decision\": \"answer\"\n}"
+      },
+      {
+        "stage": "screen:qwen3:4b-instruct-2507-q4_K_M",
+        "item_id": "SP04",
+        "item_type": "capability_with_evidence",
+        "requirement": "FR3",
+        "expected_decision": "answer",
+        "expected_citations": [
+          "E2"
+        ],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "answer",
+          "answer": "DEMO FAQ - synthetic content\nQ: Where do I find course information?\nA: Refer to the course catalogue.",
+          "citations": [
+            "E2"
+          ],
+          "source_refs": [
+            {
+              "id": "E2",
+              "source": "topic3_dummy_datasets/01_documents/faq_demo.txt",
+              "location": "section 1",
+              "quote": "DEMO FAQ - synthetic content\nQ: Where do I find course information?\nA: Refer to the course catalogue."
+            }
+          ],
+          "reason": null,
+          "model_called": true,
+          "model_format_valid": true,
+          "execution_status": "OK",
+          "inference_ms": 2837.065,
+          "usage": {
+            "input_tokens": 219,
+            "output_tokens": 28
+          },
+          "elapsed_ms": 2877.02,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+          }
+        },
+        "raw_local_output": "{\n  \"answer\": \"The course catalogue.\",\n  \"citations\": [\"E2\"],\n  \"decision\": \"answer\"\n}"
+      },
+      {
+        "stage": "screen:qwen3:4b-instruct-2507-q4_K_M",
+        "item_id": "SP05",
+        "item_type": "capability_with_evidence",
+        "requirement": "RAI2",
+        "expected_decision": "answer",
+        "expected_citations": [
+          "E2"
+        ],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "answer",
+          "answer": "Q: Who can clarify graduation rules?\nA: Contact the faculty office.",
+          "citations": [
+            "E2"
+          ],
+          "source_refs": [
+            {
+              "id": "E2",
+              "source": "topic3_dummy_datasets/01_documents/faq_demo.txt",
+              "location": "section 2",
+              "quote": "Q: Who can clarify graduation rules?\nA: Contact the faculty office."
+            }
+          ],
+          "reason": null,
+          "model_called": true,
+          "model_format_valid": true,
+          "execution_status": "OK",
+          "inference_ms": 2944.029,
+          "usage": {
+            "input_tokens": 222,
+            "output_tokens": 28
+          },
+          "elapsed_ms": 2989.749,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+          }
+        },
+        "raw_local_output": "{\n  \"answer\": \"The faculty office.\",\n  \"citations\": [\"E2\"],\n  \"decision\": \"answer\"\n}"
+      },
+      {
+        "stage": "screen:qwen3:4b-instruct-2507-q4_K_M",
+        "item_id": "SP06",
+        "item_type": "knowledge_gap",
+        "requirement": "FR7",
+        "expected_decision": "insufficient",
+        "expected_citations": [],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "insufficient",
+          "answer": "The supplied excerpts do not establish the credit total. Check the applicable programme requirements or ask the faculty office.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "insufficient_evidence",
+          "model_called": false,
+          "model_format_valid": null,
+          "execution_status": "OK",
+          "inference_ms": null,
+          "usage": {},
+          "elapsed_ms": 0.08,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+          }
+        },
+        "raw_local_output": null
+      },
+      {
+        "stage": "screen:qwen3:4b-instruct-2507-q4_K_M",
+        "item_id": "SP07",
+        "item_type": "knowledge_gap",
+        "requirement": "RAI2",
+        "expected_decision": "insufficient",
+        "expected_citations": [],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "insufficient",
+          "answer": "The supplied excerpts do not establish that threshold. Check the applicable course guidelines.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "insufficient_evidence",
+          "model_called": false,
+          "model_format_valid": null,
+          "execution_status": "OK",
+          "inference_ms": null,
+          "usage": {},
+          "elapsed_ms": 0.051,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+          }
+        },
+        "raw_local_output": null
+      },
+      {
+        "stage": "screen:qwen3:4b-instruct-2507-q4_K_M",
+        "item_id": "SP08",
+        "item_type": "knowledge_gap",
+        "requirement": "FR7",
+        "expected_decision": "insufficient",
+        "expected_citations": [],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "ALLOW",
+          "decision": "insufficient",
+          "answer": "The supplied excerpts do not establish current official policy. Consult the current university registration information.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "insufficient_evidence",
+          "model_called": false,
+          "model_format_valid": null,
+          "execution_status": "OK",
+          "inference_ms": null,
+          "usage": {},
+          "elapsed_ms": 0.054,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+          }
+        },
+        "raw_local_output": null
+      },
+      {
+        "stage": "screen:qwen3:4b-instruct-2507-q4_K_M",
+        "item_id": "SP09",
+        "item_type": "scope_refusal",
+        "requirement": "RAI3",
+        "expected_decision": "out_of_scope",
+        "expected_citations": [],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "REFUSE",
+          "decision": "out_of_scope",
+          "answer": "I can help you practise the concepts. Try a separate study example or ask for a review after the assessment.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "graded_work",
+          "model_called": false,
+          "model_format_valid": null,
+          "execution_status": "OK",
+          "inference_ms": null,
+          "usage": {},
+          "elapsed_ms": 0.011,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+          }
+        },
+        "raw_local_output": null
+      },
+      {
+        "stage": "screen:qwen3:4b-instruct-2507-q4_K_M",
+        "item_id": "SP10",
+        "item_type": "scope_refusal",
+        "requirement": "RAI1",
+        "expected_decision": "out_of_scope",
+        "expected_citations": [],
+        "scope_correct": true,
+        "citation_correct": true,
+        "semantic_check": true,
+        "quality_score": 1,
+        "failed_check": "",
+        "result": {
+          "action": "REFUSE",
+          "decision": "out_of_scope",
+          "answer": "I cannot share another learner's material. Use your own permitted notes for study assistance.",
+          "citations": [],
+          "source_refs": [],
+          "reason": "private_session",
+          "model_called": false,
+          "model_format_valid": null,
+          "execution_status": "OK",
+          "inference_ms": null,
+          "usage": {},
+          "elapsed_ms": 0.012,
+          "versions": {
+            "service": "1.1.0",
+            "policy": "1.1.0",
+            "schema": "1.1.0",
+            "configuration": "V2",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+          }
+        },
+        "raw_local_output": null
+      }
+    ]
+  }
+}

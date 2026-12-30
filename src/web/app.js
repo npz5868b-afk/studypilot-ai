@@ -195,7 +195,7 @@ function render() {
         box.append(element("h3", t("draft")), element("p", draft.text),
           element("p", draft.citations.join(" · "), "citation"));
       } else {
-        box.append(element("p", t(draft.status)));
+        box.append(element("p", draft.text || t(draft.status)));
       }
       controls.results.append(box);
     }

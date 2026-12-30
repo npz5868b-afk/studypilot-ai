@@ -15,6 +15,7 @@ from src import week5_eval as lab
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "a2e82dc27451c4e91883f7a8a177ada9052a7d42"
+TOPIC5_RELEASE = "0093c5e90cbf4b108132e720b209cd8d62636e0d"
 
 
 class Week5EvaluationTests(unittest.TestCase):
@@ -139,11 +140,11 @@ class Week5EvaluationTests(unittest.TestCase):
     def test_previous_labs_unchanged(self):
         if not (ROOT / ".git").exists():
             self.skipTest("Baseline Git tree is checked in the complete checkout")
-        changed = subprocess.check_output(["git", "diff", "--name-only", BASELINE, "--"], cwd=ROOT).decode().splitlines()
+        changed = subprocess.check_output(["git", "diff", "--name-only", BASELINE, TOPIC5_RELEASE, "--"], cwd=ROOT).decode().splitlines()
         self.assertTrue(all(path in {"README.md", ".gitattributes"} or
                             Path(path).name.startswith(("week5_", "test_week5_")) for path in changed))
         old_rules = subprocess.check_output(["git", "show", f"{BASELINE}:.gitattributes"], cwd=ROOT)
-        new_rules = (ROOT / ".gitattributes").read_bytes().replace(b"\r\n", b"\n")
+        new_rules = subprocess.check_output(["git", "show", f"{TOPIC5_RELEASE}:.gitattributes"], cwd=ROOT)
         self.assertTrue(new_rules.startswith(old_rules))
         self.assertTrue(all("week5_" in line for line in new_rules[len(old_rules):].decode().splitlines()
                             if line.startswith("/")))

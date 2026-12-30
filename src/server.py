@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.error import URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
+from src.ai_service import study_draft
 from src.study import LANGUAGES, MAX_UPLOAD_BYTES, StudyError, extract, make_quiz, study
 
 
@@ -26,7 +27,7 @@ STATIC = {
 
 
 def explain(topic, passages):
-    """Ask a local model for a cited draft, with the extracts as a fallback."""
+    """Retain the original draft adapter for existing programmatic callers."""
     if not topic or not passages:
         return {"status": "no_evidence"}
     evidence = [{"citation_id": passage.id, "excerpt": passage.text} for passage in passages[:3]]
@@ -108,7 +109,7 @@ def study_payload(body):
         "quiz": [asdict(card) for card in make_quiz(selected)],
     }
     if generate:
-        result["draft"] = explain(topic, selected) if language == "en" else {"status": "english_only"}
+        result["draft"] = study_draft(topic, selected) if language == "en" else {"status": "english_only"}
     return result
 
 

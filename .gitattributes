@@ -26,3 +26,15 @@
 /evaluation/week5_*.json text eol=lf
 /evaluation/week5_*.csv text eol=lf
 /notebooks/week5_model_selection.ipynb text eol=lf
+
+# Topic 6 version and evidence fingerprints.
+/config/integration_*.json text eol=lf
+/config/week6_*.json text eol=lf
+/evaluation/week6_*.json text eol=lf
+/evaluation/week6_*.csv text eol=lf
+/evaluation/week6_*.py text eol=lf
+/prompts/week6_*.txt text eol=lf
+/docs/week6_*.md text eol=lf
+/notebooks/week6_ai_integration.ipynb text eol=lf
+/src/ai_service.py text eol=lf
+/requirements.txt text eol=lf

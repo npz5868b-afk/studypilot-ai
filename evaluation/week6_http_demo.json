@@ -1,0 +1,89 @@
+{
+  "hardware": {
+    "execution": "Local Python HTTP demonstration",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 28,
+    "ram": {
+      "total_bytes": 16869548032,
+      "available_before_bytes": 1219674112
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "memory_total_mib": 6141,
+        "memory_free_before_mib": 4808,
+        "driver_version": "617.14"
+      }
+    ],
+    "psutil": "7.2.2",
+    "runtime": "0.40.26",
+    "endpoint": "http://127.0.0.1:11493",
+    "transport": "direct loopback, proxy and redirects disabled",
+    "options": {
+      "temperature": 0,
+      "top_k": 1,
+      "top_p": 1,
+      "seed": 42,
+      "num_ctx": 2048,
+      "num_predict": 160,
+      "num_thread": 8,
+      "num_gpu": 0
+    },
+    "one_request_at_a_time": true,
+    "ram_bytes": 16869548032,
+    "disk_free_bytes": 62321569792,
+    "physical_cores": 20,
+    "cpu_name": "Intel(R) Core(TM) i7-14700HX"
+  },
+  "source": "Synthetic Topic 3 S01",
+  "permitted": {
+    "http_status": 200,
+    "no_store": true,
+    "draft": {
+      "status": "draft",
+      "text": "Section 3: Graduation Graduation checks include completion of required credits.",
+      "citations": [
+        "S004"
+      ],
+      "source_refs": [
+        {
+          "id": "S004",
+          "source": "synthetic_handbook.txt",
+          "location": "section 4",
+          "quote": "Section 3: Graduation Graduation checks include completion of required credits."
+        }
+      ],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "reason": null
+    },
+    "source_view_passages": 2
+  },
+  "refused": {
+    "http_status": 200,
+    "no_store": true,
+    "draft": {
+      "status": "refused",
+      "text": "I can help you practise the concepts. Try a separate study example or ask for a review after the assessment.",
+      "citations": [],
+      "source_refs": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "reason": "graded_work"
+    },
+    "source_view_passages": 1
+  },
+  "fallback": {
+    "http_status": 200,
+    "no_store": true,
+    "draft": {
+      "status": "unavailable",
+      "text": "The local AI draft is unavailable. Review the linked source passages and try again later.",
+      "citations": [],
+      "source_refs": [],
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "reason": "runtime_error"
+    },
+    "source_view_passages": 2
+  }
+}

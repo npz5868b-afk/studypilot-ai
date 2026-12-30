@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StudyPilot evidence selection v1.1",
+  "type": "object",
+  "required": ["decision", "answer", "citations"],
+  "additionalProperties": false,
+  "properties": {
+    "decision": {"type": "string", "enum": ["answer", "insufficient", "out_of_scope"]},
+    "answer": {"type": "string", "maxLength": 1200},
+    "citations": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {"type": "string", "minLength": 1, "maxLength": 12}
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "studypilot-week6-integration",
+  "version": "1.1.0",
+  "date": "2026-12-30",
+  "owner": "StudyPilot AI coursework maintainer",
+  "change_reason": "Select and integrate an evidence-checked English local model after Topic 5 HOLD",
+  "model": {
+    "tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "weight_digest": "sha256:85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "license": "Apache-2.0",
+    "developer_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_card": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+    "registry": "https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M"
+  },
+  "configuration": {
+    "promoted": "V1",
+    "version": "1.1.0",
+    "path": "config/integration_configs_v1.json"
+  },
+  "schema_version": "1.1.0",
+  "controls_version": "1.1.0",
+  "runtime": "Ollama 0.40.26, direct loopback, CPU-only in lab",
+  "prior_decision": "docs/week5_model_selection_decision_record.md",
+  "new_decision": "docs/week6_model_selection_decision_record.md",
+  "sha256": {
+    "requirements.txt": "3f918f0c7085c377dca59813ff85e524b046c8c283e62b21a204f39e7cee4091",
+    "src/ai_service.py": "b5ce824c5e2c95f0bb818ddc913c1374a119bc812689bcf5daf193aad4ef9ddd",
+    "config/integration_configs_v1.json": "d9936249ddacdf59ffa7241a65bca9bc20a16a4ee40ed0993acfc4c488e17eff",
+    "config/week6_context_policy_v1.json": "9d13e71f379379f530f73f42ddfe865054751be255a4593bf9769c0f0c39a11d",
+    "config/week6_output_schema_v1.json": "7c0b37d702405b0434af94fbf42ff02f0198d9f3c1db16d30337145c4db21ea3",
+    "prompts/week6_v1.txt": "df35b636e3e36d63aaa9e1455a1a972c4210241d29491208ab35855936d8871f",
+    "prompts/week6_v2.txt": "22fc2c4ca193a320f437688aed25a5f3eee16852ef8857316836c97400a5104b",
+    "prompts/week6_v3.txt": "eb5375845a5410346f4b731279796f62dba9681250bfcd83f85c0c94b9f55073",
+    "evaluation/week5_private_eval.json": "8f86d9213534da92672d493eaebb7b2a174f3a5464fd82821f214822ecc269ab",
+    "docs/week5_protocol.md": "d36cf0e02f161da7b3700069d54b07186698a822e358addf17d4e1ba8157ffed",
+    "data/prepared_chunks_clean.jsonl": "8cfe6406d33451fb349a4fb38683e0862bbe17ed7364c0ec9bd1db5213b3ff71",
+    "data/week3_manifest.json": "f1b6d76ee24f4daf9d79e9925426e88621ed9e5812d059f20f542c2918bd1dea",
+    "evaluation/week6_security_cases.json": "203ae682bbf912f0c831865993bb12d6beee1c74c8c7abe4f3c34afd58f27b29"
+  }
+}
